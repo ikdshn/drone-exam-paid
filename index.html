@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5fa8">
+<title>二等無人航空機操縦士 学科試験 練習【全300問版】</title>
+<style>
+  :root {
+    --bg: #f3f6fa;
+    --card: #ffffff;
+    --text: #1d2733;
+    --muted: #5f6c7b;
+    --border: #d9e1ea;
+    --primary: #1f5fa8;
+    --primary-weak: #e8f0fa;
+    --ok: #1e8a4c;
+    --ok-weak: #e6f5ec;
+    --ng: #c2362f;
+    --ng-weak: #fbeceb;
+    --warn: #b7791f;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+  header.app {
+    background: var(--primary);
+    color: #fff;
+    padding: 14px 16px;
+    padding-top: calc(14px + env(safe-area-inset-top));
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  header.app h1 { font-size: 16px; margin: 0; font-weight: 700; letter-spacing: .02em; }
+  header.app button.link {
+    background: rgba(255,255,255,.15); color: #fff; border: 0;
+    padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 14px 24px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+  }
+  h2 { font-size: 18px; margin: 0 0 10px; }
+  h3 { font-size: 15px; margin: 0 0 8px; }
+  p { margin: 0 0 8px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .hidden { display: none !important; }
+
+  /* Mode buttons */
+  .mode-btn {
+    display: block; width: 100%; text-align: left;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; margin-bottom: 12px; cursor: pointer; font: inherit; color: inherit;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .mode-btn:hover, .mode-btn:focus-visible { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-weak); outline: none; }
+  .mode-btn .title { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .mode-btn .num {
+    display: inline-flex; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--primary); color: #fff; font-size: 14px; align-items: center; justify-content: center;
+  }
+  .mode-btn .desc { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .mode-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .badge {
+    display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px;
+    background: var(--ng-weak); color: var(--ng); font-weight: 600;
+  }
+
+  .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cat-grid button {
+    font: inherit; padding: 14px 10px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--card); cursor: pointer; color: var(--text); font-weight: 600;
+  }
+  .cat-grid button small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .cat-grid button.all { grid-column: 1 / -1; background: var(--primary-weak); border-color: var(--primary); color: var(--primary); }
+  .cat-grid button:hover { border-color: var(--primary); }
+
+  /* Quiz */
+  .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+  .progress-text { font-weight: 700; font-size: 15px; }
+  .tag { font-size: 12px; padding: 2px 10px; border-radius: 999px; background: var(--primary-weak); color: var(--primary); font-weight: 600; white-space: nowrap; }
+  .bar { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .bar > div { height: 100%; background: var(--primary); width: 0; transition: width .25s; }
+  .timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 15px; }
+  .timer.low { color: var(--ng); }
+  .score-live { font-size: 13px; color: var(--muted); }
+  .question { font-size: 17px; font-weight: 600; margin-bottom: 14px; }
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  .choice {
+    display: flex; gap: 10px; align-items: flex-start; text-align: left;
+    width: 100%; font: inherit; font-size: 15px; color: var(--text);
+    background: var(--card); border: 2px solid var(--border); border-radius: 12px;
+    padding: 14px 12px; cursor: pointer; min-height: 56px;
+    transition: border-color .12s, background .12s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .choice .lbl {
+    flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid var(--border); display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px; color: var(--muted);
+  }
+  .choice:hover:not(:disabled) { border-color: var(--primary); }
+  .choice.selected { border-color: var(--primary); background: var(--primary-weak); }
+  .choice.selected .lbl { border-color: var(--primary); background: var(--primary); color: #fff; }
+  .choice.correct { border-color: var(--ok); background: var(--ok-weak); }
+  .choice.correct .lbl { border-color: var(--ok); background: var(--ok); color: #fff; }
+  .choice.wrong { border-color: var(--ng); background: var(--ng-weak); }
+  .choice.wrong .lbl { border-color: var(--ng); background: var(--ng); color: #fff; }
+  .choice:disabled { cursor: default; }
+
+  .feedback { margin-top: 14px; border-radius: 12px; padding: 14px; }
+  .feedback.ok { background: var(--ok-weak); border: 1px solid #b9e2c8; }
+  .feedback.ng { background: var(--ng-weak); border: 1px solid #f1c3c0; }
+  .feedback .verdict { font-weight: 800; font-size: 18px; margin-bottom: 4px; }
+  .feedback.ok .verdict { color: var(--ok); }
+  .feedback.ng .verdict { color: var(--ng); }
+  .feedback .exp { font-size: 14px; }
+
+  .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .btn {
+    flex: 1 1 auto; font: inherit; font-weight: 700; font-size: 15px;
+    padding: 13px 16px; border-radius: 12px; border: 1px solid var(--primary);
+    background: var(--primary); color: #fff; cursor: pointer; min-height: 48px;
+  }
+  .btn.secondary { background: var(--card); color: var(--primary); }
+  .btn.ghost { background: transparent; color: var(--muted); border-color: var(--border); font-weight: 600; }
+  .btn.danger { background: var(--card); color: var(--ng); border-color: #f1c3c0; font-weight: 600; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+  .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; margin-top: 14px; }
+  .palette button {
+    font: inherit; font-size: 13px; padding: 6px 0; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--card); color: var(--muted);
+  }
+  .palette button.answered { background: var(--primary-weak); color: var(--primary); border-color: #b9cfea; font-weight: 700; }
+  .palette button.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+  /* Results */
+  .result-hero { text-align: center; padding: 22px 16px; }
+  .result-hero .pct { font-size: 46px; font-weight: 800; line-height: 1.1; }
+  .result-hero .sub { color: var(--muted); margin-top: 4px; }
+  .verdict-pill { display: inline-block; margin-top: 12px; padding: 6px 22px; border-radius: 999px; font-weight: 800; font-size: 18px; }
+  .verdict-pill.pass { background: var(--ok); color: #fff; }
+  .verdict-pill.fail { background: var(--ng); color: #fff; }
+  .cat-row { margin-bottom: 12px; }
+  .cat-row .head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }
+  .cat-row .head b { font-variant-numeric: tabular-nums; }
+  .cat-row .meter { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .cat-row .meter > div { height: 100%; border-radius: 999px; }
+  .missed { border-top: 1px solid var(--border); padding: 12px 0; }
+  .missed:first-of-type { border-top: 0; padding-top: 0; }
+  .missed .q { font-weight: 600; margin-bottom: 6px; }
+  .missed .row { font-size: 14px; margin-bottom: 2px; }
+  .missed .row.your { color: var(--ng); }
+  .missed .row.ans { color: var(--ok); font-weight: 600; }
+  .missed .exp { font-size: 13px; color: var(--muted); background: var(--bg); border-radius: 8px; padding: 8px 10px; margin-top: 6px; }
+
+  .history { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .history th, .history td { padding: 6px 4px; border-bottom: 1px solid var(--border); text-align: left; }
+  .history td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .ok-text { color: var(--ok); font-weight: 700; }
+  .ng-text { color: var(--ng); font-weight: 700; }
+
+  footer.note {
+    text-align: center; color: var(--muted); font-size: 12px;
+    padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  /* Lock screen */
+  .lock-price { font-size: 26px; font-weight: 800; }
+  .lock-price small { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .code-input {
+    width: 100%; font: inherit; font-size: 18px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; text-align: center;
+    padding: 13px 12px; border: 2px solid var(--border); border-radius: 12px;
+    background: var(--card); color: var(--text);
+  }
+  .code-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-weak); }
+  .code-msg { font-size: 14px; margin-top: 8px; min-height: 1.4em; }
+  .code-msg.err { color: var(--ng); font-weight: 700; }
+  .code-msg.ok { color: var(--ok); font-weight: 700; }
+  footer.note a { color: var(--primary); }
+
+  @media (max-width: 380px) {
+    .question { font-size: 16px; }
+    .choice { font-size: 14px; }
+  }
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1a3a5c">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+
+<header class="app">
+  <h1>ドローン二等 学科練習</h1>
+  <button class="link hidden" id="homeBtn" type="button">ホーム</button>
+</header>
+
+<main>
+  <!-- LOCK -->
+  <section id="screen-lock" class="hidden">
+    <div class="card">
+      <h2>全300問版（有料）</h2>
+      <p>教則第5版に準拠したオリジナル予想問題 <b>300問</b>と、本番形式の模擬試験（50問・30分・合格ライン80%）が使える有料版です。</p>
+      <p><span class="lock-price" id="lockPrice"></span><br><span class="muted">買い切り・期限なし</span></p>
+      <div class="actions" id="buyActions"></div>
+      <p class="muted">購入後、メールでお届けする解放コードを入力すると、この端末で全問が使えるようになります。コードは購入者お一人様用です。</p>
+    </div>
+    <div class="card">
+      <h3>解放コードをお持ちの方</h3>
+      <p class="muted">購入時にお届けしたコード（DRN2-XXXX-XXXX-XXXX-XXXX）を入力してください。</p>
+      <input class="code-input" id="codeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DRN2-XXXX-XXXX-XXXX-XXXX" maxlength="24">
+      <div class="actions"><button class="btn" id="unlockBtn" type="button">解放する</button></div>
+      <div class="code-msg" id="codeMsg" role="status"></div>
+      <p class="muted">コードを紛失した方・届いていない方は <a href="mailto:harohawayu0504@gmail.com?subject=%E3%80%90%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3%E4%BA%8C%E7%AD%89%E5%AD%A6%E7%A7%91%E3%82%A2%E3%83%97%E3%83%AA%E3%80%91%E8%A7%A3%E6%94%BE%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">こちらからお問い合わせください</a>。</p>
+    </div>
+    <div class="card">
+      <h3>まずは無料で試す</h3>
+      <p class="muted">無料版（30問）で問題の雰囲気と操作感を確認できます。</p>
+      <div class="actions"><a class="btn secondary" id="freeLink" href="https://ikdshn.github.io/drone-exam-free/">無料版（30問）を開く</a></div>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section id="screen-home">
+    <div class="card">
+      <h2>二等無人航空機操縦士 学科試験</h2>
+      <p class="muted">三肢択一式。模擬試験は合格ライン80%・制限時間30分です。</p>
+    </div>
+
+    <button class="mode-btn" id="modePractice" type="button">
+      <div class="title"><span class="num">1</span>分野別演習</div>
+      <div class="desc">分野を選んで1問ずつ解答。解答直後に正誤と解説を表示します。</div>
+    </button>
+    <button class="mode-btn" id="modeMock" type="button">
+      <div class="title"><span class="num">2</span>模擬試験</div>
+      <div class="desc">全問シャッフル・30分の制限時間。結果は最後にまとめて表示します。</div>
+    </button>
+    <button class="mode-btn" id="modeReview" type="button">
+      <div class="title"><span class="num">3</span>復習モード <span class="badge" id="wrongBadge">0問</span></div>
+      <div class="desc" id="reviewDesc">これまでに間違えた問題だけを解き直します。正解すると復習リストから外れます。</div>
+    </button>
+
+    <div class="card" id="historyCard">
+      <h3>学習履歴</h3>
+      <div id="historyBody"></div>
+      <div class="actions">
+        <button class="btn danger" id="resetBtn" type="button">履歴と復習リストを消去</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY SELECT -->
+  <section id="screen-category" class="hidden">
+    <div class="card">
+      <h2>分野を選択</h2>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+    <div class="actions"><button class="btn ghost" type="button" data-go-home>戻る</button></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="screen-quiz" class="hidden">
+    <div class="card">
+      <div class="quiz-top">
+        <span class="progress-text" id="progressText">1/24</span>
+        <span class="tag" id="catTag">規則</span>
+        <span class="timer hidden" id="timer">30:00</span>
+        <span class="score-live hidden" id="scoreLive"></span>
+      </div>
+      <div class="bar"><div id="progressBar"></div></div>
+      <div class="question" id="questionText"></div>
+      <div class="choices" id="choices"></div>
+      <div id="feedback" class="feedback hidden"></div>
+      <div class="actions" id="quizActions"></div>
+      <div class="palette hidden" id="palette"></div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="screen-result" class="hidden">
+    <div class="card result-hero" id="resultHero"></div>
+    <div class="card">
+      <h3>分野別の正答率</h3>
+      <div id="resultCats"></div>
+    </div>
+    <div class="card">
+      <h3 id="missedTitle">間違えた問題</h3>
+      <div id="resultMissed"></div>
+    </div>
+    <div class="actions">
+      <button class="btn secondary" id="retryBtn" type="button">もう一度</button>
+      <button class="btn" type="button" data-go-home>ホームへ</button>
+    </div>
+  </section>
+</main>
+
+<footer class="note">収録300問。問題は国土交通省「無人航空機の飛行の安全に関する教則」（第5版）をもとに作成したオリジナル問題です（過去問ではありません）。出典：国土交通省ホームページ。<br><a href="errata.html">修正履歴・正誤表</a> ｜ <a href="mailto:harohawayu0504@gmail.com?subject=%E3%80%90%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3%E4%BA%8C%E7%AD%89%E5%AD%A6%E7%A7%91%E3%82%A2%E3%83%97%E3%83%AA%E3%80%91%E5%95%8F%E9%A1%8C%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E5%A0%B1%E5%91%8A">問題の誤りを報告する</a></footer>
+
+<script>
+/* ---------- 販売設定（価格・決済リンクはここだけを変更する） ---------- */
+const CONFIG = {
+  PRICE_JPY: 1480, // 販売価格（税込・買い切り）。1,480〜1,980円の範囲で決定後に書き換える
+  STRIPE_PAYMENT_LINK: "https://buy.stripe.com/eVq5kDfzMeC36m407Kg3600", // Stripe Payment Link（2026-12-08作成、本番）
+  FREE_URL: "https://ikdshn.github.io/drone-exam-free/",
+  CONTACT_EMAIL: "harohawayu0504@gmail.com",
+};
+const PRICE_LABEL = CONFIG.PRICE_JPY.toLocaleString("ja-JP") + "円";
+const LS_UNLOCKED = "droneExam.unlocked.v1";
+
+const QUESTIONS = [
+{"answer":2,"category":"規則","choices":["機体重量に関わらず、すべての無人航空機に登録が義務付けられている","登録が必要なのは、業務用に使用する無人航空機のみである","重量100g以上の無人航空機が登録の対象である"],"explanation":"重量100g以上の無人航空機（ドローン・ラジコン機等）は登録が義務付けられており、登録記号の表示とリモートID機能の搭載が必要である。100g未満のものは登録の対象外で、航空法上の無人航空機にも該当しない。","id":1,"note":"教則第3章 3.1 p.7","question":"無人航空機の登録制度について、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["空港等の周辺の空域、地表から150m以上の上空、人口集中地区（DID）の上空","地表から100m以上の上空","河川や湖沼の上空"],"explanation":"航空法で飛行が原則禁止されるのは、空港等の周辺の空域、150m以上の上空、DID上空など。これらの空域で飛行させるには国土交通大臣の許可が必要。緊急用務空域は飛行自体が原則禁止される。","id":2,"note":"教則第3章 3.1（2）p.8","question":"許可を受けなければ飛行させることができない空域として、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["日中に目視内で飛行させること","DID以外の郊外で日中に飛行させること","夜間飛行、目視外飛行、人又は物件から30m未満の飛行"],"explanation":"夜間飛行、目視外飛行、第三者や物件から30m未満の飛行、催し場所の上空、危険物の輸送、物件の投下は「特定飛行」であり、飛行の方法ごとに承認が必要。日中・目視内が原則の飛行方法。","id":3,"note":"教則第3章 3.1（2）p.8","question":"「特定飛行」に該当し、承認が必要となる飛行方法はどれか。"},
+{"answer":1,"category":"規則","choices":["カテゴリーIは、立入管理措置を講じない特定飛行である","カテゴリーIIは、立入管理措置を講じて行う特定飛行である","カテゴリーIIIは、特定飛行に該当しない飛行である"],"explanation":"カテゴリーI＝特定飛行に該当しない飛行、カテゴリーII＝立入管理措置を講じて行う特定飛行、カテゴリーIII＝立入管理措置を講じないで行う特定飛行（第三者上空の飛行を含む）。カテゴリーIIIには一等技能証明と第一種機体認証が必要。","id":4,"note":"教則第3章 3.1（2）p.8-9","question":"飛行カテゴリーの区分について、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["飛行日誌は、飛行させた場合に作成し、備えなければならない","飛行計画は、飛行の都度ではなく月単位でまとめて通報すればよい","事故が発生しても、機体が回収できれば報告は不要である"],"explanation":"特定飛行を行う場合は飛行日誌の作成・備置が義務。飛行計画は飛行の都度、ドローン情報基盤システム（DIPS）等で通報する。事故・重大インシデントが発生した場合は、直ちに飛行を中止し、国土交通大臣への報告が必要。","id":5,"note":"教則第3章 3.1 p.23-24","question":"無人航空機の飛行に関する義務として、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["すべての特定飛行が許可・承認不要で実施できる","立入管理措置を講じるカテゴリーII飛行のうち、一定の飛行が許可・承認なく実施できる","DID上空でも常に許可なく飛行できる"],"explanation":"技能証明と機体認証の組み合わせにより、立入管理措置を講じるカテゴリーII飛行のうち、カテゴリーIIB飛行は特段の手続きなく実施できる。ただし、空港等の周辺の空域や150m以上の上空、25kg以上の機体による飛行など、リスクの高いカテゴリーIIA飛行は許可・承認が必要である。カテゴリーIIIは対象外。","id":6,"note":"教則第3章 3.1（2）p.10","question":"二等の無人航空機操縦士技能証明と第二種機体認証を受けた機体を組み合わせた場合の効果として、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["すべてのプロペラが同じ方向に回転し、揚力を得ている","隣り合うプロペラが互いに逆方向に回転し、反トルクを打ち消し合っている","プロペラの回転数ではなく、機体の傾きだけで揚力を調整している"],"explanation":"マルチローターでは隣接するモーターが逆回転することで反トルク（機体が回ろうとする力）を相殺する。各モーターの回転数を変えることで揚力と姿勢を制御する。","id":7,"note":"教則第4章 4.3 p.38","question":"マルチローターの飛行原理について、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["膨張が見られるバッテリーは、容量が残っていればそのまま使用してよい","膨張や損傷のあるバッテリーは使用せず、適切に処分する","長期保管時は満充電の状態で保管するのが望ましい"],"explanation":"膨張・損傷したリチウムポリマーバッテリーは、内部に可燃性ガスが発生している可能性があり発火の恐れがあるため使用せず、早めに交換する。長期間使用しない時は、満充電のまま保管すると劣化が進むため、充電60%程度を目安に保管する。","id":8,"note":"教則第4章 4.4 p.45・4.6 p.50-51","question":"リチウムポリマーバッテリーの取り扱いとして、適切なものはどれか。"},
+{"answer":2,"category":"システム","choices":["測位誤差は、水平方向よりも高度方向の方が小さくなる","測位誤差の大きさは、水平方向と高度方向で常に等しい","一般的に、位置精度は水平方向に比べ高度方向の誤差が大きくなる"],"explanation":"教則では、GNSSの測位精度に影響を及ぼすものとして、GNSS衛星の時計の精度、捕捉しているGNSS衛星の数、障害物などによるマルチパス、受信環境のノイズが挙げられており、一般的に位置精度は、水平方向に比べ高度方向の誤差が大きくなるとされている。","id":9,"note":"教則第4章 4.5 p.50","question":"GNSSの測位誤差の特徴として、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["電波が途絶えた場合などに、自動帰還・着陸・ホバリングなどを実行する機能である","バッテリー残量が減った場合にモーター出力を上げる機能である","強風時に自動でスポーツモードへ切り替える機能である"],"explanation":"フェールセーフは、電波途絶やバッテリー低下などの異常時に、あらかじめ設定した動作（リターントゥホーム、着陸、その場でホバリング等）を自動実行する安全機能。飛行前に設定内容を確認することが重要。","id":10,"note":"教則第5章 5.2 p.60・第4章 4.2 p.37","question":"フェールセーフ機能の説明として、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["操縦や映像伝送には主に2.4GHz帯などが使用され、混信や遮蔽の影響を受ける","無人航空機専用の周波数帯が割り当てられており、混信することはない","電波は建物の影響を受けないため、市街地でも常に安定している"],"explanation":"2.4GHz帯はWi-Fi等と共用されており、市街地では混信が起こりうる。また建物や地形による遮蔽で電波が届かなくなることもあるため、飛行環境の確認が必要。","id":11,"note":"教則第4章 4.5 p.47","question":"無人航空機で使用される電波について、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["小さな傷やひび割れは飛行に影響しないので使用してよい","プロペラガードを装着すれば点検は不要である","傷や変形のあるプロペラは使用せず、飛行前に状態を確認する"],"explanation":"プロペラの損傷は振動・推力低下・飛行中の破損につながる。飛行前点検で亀裂・変形・緩みを確認し、異常のあるものは交換する。","id":12,"note":"教則第5章 5.1 p.53","question":"プロペラに関する安全上の注意として、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["市販の風邪薬であれば、服用後でも飛行させてよい","少量のアルコールであれば操縦に影響しないため飛行させてよい","アルコール又は薬物の影響により正常な操縦ができないおそれがある間は、飛行させてはならない"],"explanation":"アルコールや薬物の影響で正常な操縦ができないおそれがある間の飛行は禁止されている。眠気を催す市販薬なども影響がありうるため、服用時は飛行を控える。","id":13,"note":"教則第3章 3.1.2 p.21","question":"操縦者の遵守事項として、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["飛行経路下に第三者が立ち入らないよう、補助者の配置や看板の設置などを行う措置である","機体に立入禁止のステッカーを貼る措置である","飛行エリアの地権者から口頭で了解を得ることである"],"explanation":"立入管理措置とは、特定飛行を行う際に第三者の立入りを管理する措置で、補助者の配置、看板・コーンの設置、塀やロープによる区画などが該当する。カテゴリーII飛行の前提となる。","id":14,"note":"教則第3章 3.1.2 p.19","question":"立入管理措置の説明として、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["対地高度が低くなるほど降下速度を上げ、速やかに着地させる","対地高度に応じて降下速度を減少させ、着地後にコントローラーでローターの回転を停止させる","着地した後は、ローターの回転が自然に止まるまで操作を行わない"],"explanation":"教則では、回転翼航空機（マルチローター）の着陸について、降下を継続し着陸を行う際には、対地高度に応じて降下速度を減少させ、着地後にコントローラーでローターの回転を停止させるとされている。","id":15,"note":"教則第5章 5.2 p.56","question":"回転翼航空機（マルチローター）の着陸操作として、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["操縦者に代わって機体の整備を行うため","第三者の接近や飛行状況を監視し、操縦者に知らせるため","飛行日誌を作成するため"],"explanation":"補助者は、飛行空域や周辺への第三者の接近、機体の状況を監視し、危険を知らせる役割を担う。目視外飛行や立入管理措置では重要な安全確保の要素。","id":16,"note":"教則第5章 5.4 p.62","question":"補助者を配置する目的として、最も適切なものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["気象情報は離陸後に確認すればよい","前回の飛行で問題がなければ点検は省略できる","機体の点検、気象情報の確認、飛行空域と周辺状況の確認を行う"],"explanation":"飛行前には、機体の状態（プロペラ、バッテリー、機体損傷の有無等）、気象、空域の制限、周辺の障害物や第三者の状況を確認することが求められる。飛行前点検は義務事項でもある。","id":17,"note":"教則第5章 5.1 p.52-53","question":"飛行前に実施すべき事項として、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["負傷者の救護を優先し、直ちに飛行を中止して、国土交通大臣へ事故を報告する","まず機体の回収を優先し、報告は後日でよい","損害が軽微であれば報告は不要である"],"explanation":"事故（人の死傷、物件の損壊、機体の紛失等）が発生した場合は、直ちに飛行を中止し、負傷者の救護など危険防止措置を講じたうえで、国土交通大臣への報告が義務付けられている。","id":18,"note":"教則第2章 2.3 p.6","question":"無人航空機による事故が発生した場合の対応として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["乱層雲","積乱雲","巻雲"],"explanation":"教則では、雲には10種雲形と呼ばれる10種類の雲の形があり、上層雲として巻雲・巻層雲・巻積雲が、中層雲として高層雲・乱層雲・高積雲が、低層雲と下層から発達する雲として積雲・積乱雲・層積雲・層雲があるとされている。","id":19,"note":"教則第6章 6.2 p.72","question":"上層雲に分類される雲として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["天気予報の確認だけで十分であり、現地の状況確認は不要である","予報に加え、現地の風速・視程・雲の状況などを確認する","雨が降っていなければ、霧が出ていても飛行に支障はない"],"explanation":"予報は広域の情報であり、現地の地形や局地的な気象とは異なることがある。飛行場所での風速測定や視程の確認を行い、霧や雨など視認性・機体への影響がある場合は飛行を控える。","id":20,"note":"教則第6章 6.2 p.69","question":"飛行させる場所の気象確認について、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["吹き下ろし風が強いと上昇できない場合があるため、注意が必要である","吹き下ろし風は上昇を助けるため、積極的に利用するとよい","斜面に沿った飛行では風の影響を受けないため、注意は不要である"],"explanation":"教則では、回転翼航空機（ヘリコプター）の運航の特徴として、山間部又は斜面に沿って飛行させる場合、吹き下ろし風が強いと上昇できない場合があり、注意が必要であるとされている。","id":21,"note":"教則第6章 6.3 p.75","question":"回転翼航空機（ヘリコプター）を山間部又は斜面に沿って飛行させる場合の注意として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["モニターの映像だけで十分であり、補助者は不要である","補助者の配置やカメラ等により、飛行空域と周辺の安全確認を行う必要がある","目視外飛行では機体の位置は分からなくても問題ない"],"explanation":"目視外飛行では操縦者が直接機体と周囲を見られないため、補助者や機体カメラ、飛行位置の把握手段などにより、第三者や障害物との衝突防止を図る必要がある。","id":22,"note":"教則第4章 4.2 p.37・第5章 5.4 p.62","question":"目視外飛行における安全確保について、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["機体の制御が効かなくなった場合は、まず人のいない方向へ誘導し、安全な場所への着陸や墜落に備える","緊急時でも飛行計画どおりの経路を維持しなければならない","異常を感じても、バッテリーが続く限り飛行を継続する"],"explanation":"緊急時の最優先は第三者への危害防止。異常を感じたら無理に継続せず、安全な場所への着陸を試み、制御不能の場合も被害を最小化する判断が求められる。","id":23,"note":"教則第5章 5.2 p.60","question":"飛行中の緊急時対応として、適切なものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["電波がなくても飛行そのものには一切影響しない","GNSSが使えなくなるため飛行できない","緊急時の連絡手段や機体の通信方式に影響する可能性があるため、事前に通信環境を確認する"],"explanation":"機体の制御に携帯回線を使う方式や、緊急連絡の手段として通信環境の確認は重要。GNSSは衛星測位であり携帯電波とは別物。事前のリスク確認が運航の基本となる。","id":24,"note":"教則第2章 2.2 p.4・第3章 3.2 p.33","question":"山間部や海上など、携帯電話の電波が届かない場所での飛行について、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["無人航空機本体とバッテリーの合計重量を指し、バッテリー以外の取り外し可能な付属品の重量は含まない","無人航空機本体のみの重量を指し、バッテリーの重量は含まない","搭載するカメラなど全ての付属品を含めた総重量を指す"],"explanation":"重量は本体とバッテリーの合計であり、バッテリー以外の取り外し可能な付属品は含まない。バッテリーを除く考え方や、全付属品を含める考え方は教則の定義と異なる。","id":25,"note":"教則第3章 3.1（1）p.7","question":"航空法上の無人航空機の「重量」の考え方として、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["遠隔操作により飛行させることができる回転翼航空機（重量120g）","自動操縦により飛行させることができる飛行機（重量500g）","遠隔操作も自動操縦もできない紙飛行機"],"explanation":"無人航空機は遠隔操作又は自動操縦により飛行させることができるものが対象であり、紙飛行機のように制御できないものは該当しない。他の選択肢はいずれも制御可能で100g以上のため該当する。","id":26,"note":"教則第3章 3.1（1）p.7","question":"次のうち、航空法上の無人航空機に該当しないものはどれか。"},
+{"answer":0,"category":"規則","choices":["気球やロケット","人が乗ることができる飛行機","構造上人が乗ることができない回転翼航空機（重量100g以上）"],"explanation":"飛行機、回転翼航空機、滑空機及び飛行船のいずれにも該当しない気球やロケットは、航空機にも無人航空機にも該当しない。人が乗れる飛行機は航空機、人が乗れない100g以上の回転翼航空機は無人航空機である。","id":27,"note":"教則第3章 3.1（1）p.7","question":"航空機にも無人航空機にも該当しないものとして、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["無人航空機として登録が必要である","模型航空機に分類される","航空法の規制を一切受けないため、空港周辺でも自由に飛行できる"],"explanation":"100g未満のものは無人航空機ではなく模型航空機に分類され、登録も不要である。ただし模型航空機にも航空法上の規制があり、管制圏等での飛行禁止や事前届出が必要な場合があるため、自由に飛行できるわけではない。","id":28,"note":"教則第3章 3.1（1）p.7","question":"重量100g未満の機体の分類として、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["1年","5年","3年"],"explanation":"登録の有効期間は3年であり、更新を受けなければ登録の効力を失う。1年は第一種機体認証の有効期間、5年という登録期間は定められていない。","id":29,"note":"教則第3章 3.1（2）p.7","question":"無人航空機の登録の有効期間として、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["事故発生時などにおける所有者の把握","安全上問題のある機体の登録を拒否することによる安全の確保","無人航空機の販売価格を国が管理すること"],"explanation":"登録制度の目的は、所有者把握、事故の原因究明など安全確保上必要な措置の実施、安全上問題のある機体の登録拒否である。販売価格の管理は目的に含まれない。","id":30,"note":"教則第3章 3.1.2（1）1）p.13","question":"無人航空機登録制度の目的として、教則に挙げられていないものはどれか。"},
+{"answer":0,"category":"規則","choices":["製造者が安全性に懸念があるとして回収（リコール）している機体で、国土交通大臣が登録できないものと指定したもの","登録記号を表示していない機体","バッテリーを外した状態の機体"],"explanation":"リコール対象など国土交通大臣が指定した機体は登録を受けることができない。登録記号の表示は登録後に行うものであり、バッテリーの有無は登録可否の事由ではない。","id":31,"note":"教則第3章 3.1.2（1）3）p.13","question":"登録を受けることができない無人航空機として、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["プロペラガードを装着した機体","表面に不要な突起物があり、地上の人などに衝突した際に安全を著しく損なうおそれのある機体","最大離陸重量が25kg未満の機体"],"explanation":"不要な突起物があり衝突時に安全を著しく損なうおそれのある機体や、遠隔操作・自動操縦による制御が著しく困難な機体は登録を受けることができない。プロペラガードの装着や25kg未満であることは登録を妨げない。","id":32,"note":"教則第3章 3.1.2（1）3）p.13","question":"登録を受けることができない無人航空機の例として、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["最大離陸重量25kg以上の機体は25mm以上、25kg未満の機体は3mm以上","全ての機体で一律10mm以上","最大離陸重量25kg以上の機体は3mm以上、25kg未満の機体は25mm以上"],"explanation":"登録記号の文字の高さは、25kg以上の機体で25mm以上、25kg未満の機体で3mm以上と定められている。一律10mmという定めはなく、大型機ほど大きい表示が求められるため逆の組み合わせも誤りである。","id":33,"note":"教則第3章 3.1.2（1）4）p.13","question":"登録記号の表示の大きさとして、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["容易に取り外せるシールで、機体の内側に表示する","容易に取り外しができない外部から確認しやすい箇所に、耐久性のある方法で鮮明に表示する","地色と同系色で目立たないように表示する"],"explanation":"登録記号は、容易に取り外しができない外部から確認しやすい箇所に、耐久性のある方法で鮮明に、表示する地色と鮮明に判別できる色で表示しなければならない。内側への表示や判別しにくい色は要件を満たさない。","id":34,"note":"教則第3章 3.1.2（1）4）p.13","question":"登録記号の表示方法として、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["所有者の氏名や住所に変更があっても届出は不要である","登録は一度受ければ更新しなくても効力が続く","所有者又は使用者の氏名や住所などに変更があった場合は登録事項の変更の届出が必要であり、3年の有効期間ごとに更新を受けなければ登録の効力を失う"],"explanation":"登録事項に変更があった場合は変更の届出が必要であり、有効期間は3年で更新を受けなければ効力を失う。届出不要や無期限という扱いはない。","id":35,"note":"教則第3章 3.1.2（1）4）p.14","question":"登録を受けた無人航空機について、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["登録制度の施行前（2022年6月19日）までの事前登録期間中に登録手続きを行った無人航空機","人口集中地区の上空を飛行させる場合","夜間に飛行させる場合"],"explanation":"事前登録期間中に登録した機体はリモートID搭載が免除される。人口集中地区や夜間の飛行は特定飛行であり、免除事由にはならない。","id":36,"note":"教則第3章 3.1.2（1）5）p.14","question":"リモートID機能の搭載が免除される場合として、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["補助者を配置せずに飛行させる場合","十分な強度を有する紐（長さ30m以内のもの）により係留して行う飛行","最大離陸重量25kg以上の機体による飛行"],"explanation":"30m以内の紐等で係留する飛行はリモートID搭載が免除されるほか、あらかじめ届け出たリモートID特定区域での飛行や、警察等が秘匿を必要とする業務で行う飛行も免除対象である。補助者なしの飛行や大型機の飛行は免除事由ではない。","id":37,"note":"教則第3章 3.1.2（1）5）p.14","question":"次のうち、リモートID機能の搭載が免除される飛行はどれか。"},
+{"answer":1,"category":"規則","choices":["所有者や使用者の氏名・住所が含まれる","静的情報として製造番号及び登録記号、動的情報として位置・速度・高度・時刻などが含まれ、1秒に1回以上発信される","発信は離陸時と着陸時の2回のみである"],"explanation":"リモートIDでは静的情報（製造番号・登録記号）と動的情報（位置・速度・高度・時刻等）が1秒に1回以上発信され、所有者や使用者の情報は含まれない。発信回数が2回のみということもない。","id":38,"note":"教則第3章 3.1.2（1）6）p.14","question":"リモートID機能により発信される情報として、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["第一種は3年、第二種は1年","第一種・第二種ともに3年","第一種は1年、第二種は3年"],"explanation":"機体認証の有効期間は第一種が1年、第二種が3年である。逆の組み合わせや、ともに3年というのは誤りである（技能証明は一等・二等ともに3年）。","id":39,"note":"教則第3章 3.1（2）4）p.9","question":"機体認証の有効期間として、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["機体認証の検査は国又は登録検査機関が実施し、技能証明の試験は指定試験機関が実施する","機体認証の検査も技能証明の試験も、登録講習機関が実施する","機体認証の検査は指定試験機関が、技能証明の試験は登録検査機関が実施する"],"explanation":"機体認証の検査は国又は国が登録した民間の登録検査機関が、技能証明の試験は国が指定した民間の指定試験機関が実施する。登録講習機関は講習を行う機関であり、組み合わせの入れ替えも誤りである。","id":40,"note":"教則第3章 3.1（2）4）p.9","question":"機体認証と技能証明に関する機関の組み合わせとして、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["一等は1年、二等は3年","一等及び二等ともに1年","一等及び二等ともに3年"],"explanation":"技能証明の有効期間は一等・二等ともに3年である。1年は第一種機体認証の有効期間であり、一等技能証明の期間ではない。","id":41,"note":"教則第3章 3.1（2）4）p.9","question":"技能証明の有効期間として、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["18歳の者","技能証明を取り消された日から2年以内の者（法令違反等に係るもの）","登録講習機関の講習を修了していない者"],"explanation":"16歳に満たない者、技能証明を拒否された日から1年以内の者、取り消された日から2年以内の者などは申請できない。18歳は申請可能であり、登録講習機関の修了は申請の要件ではない（実地試験免除に関わるもの）。","id":42,"note":"教則第3章 3.1.2（5）2）p.28","question":"技能証明の申請をすることができない者として、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["実地試験に合格しなければ学科試験を受けることができない","学科試験と実地試験は順序に関係なく受けることができる","学科試験に合格しなければ実地試験を受けることができない"],"explanation":"技能証明試験では、学科試験に合格しなければ実地試験を受けることができない。順序が逆でも、順不同でもない。","id":43,"note":"教則第3章 3.1.2（5）3）p.28","question":"技能証明試験の進め方として、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["国の登録を受けた登録講習機関の講習（学科講習・実地講習）を修了した者は、技能証明試験のうち実地試験を免除することができる","登録講習機関の講習を修了すれば、学科試験と実地試験の両方が免除される","民間の講習機関であれば国の登録がなくても実地試験が免除される"],"explanation":"国の登録を受けた登録講習機関の講習を修了した者は実地試験を免除することができる。学科試験まで免除されることはなく、国の登録を受けていない機関の講習では免除の対象にならない。","id":44,"note":"教則第3章 3.1.2（5）3）p.28","question":"登録講習機関の講習修了者に関する取扱いとして、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["更新講習の修了は不要で、有効期間満了後でも申請できる","登録更新講習機関の更新講習を、更新申請をする日以前3月以内に修了し、有効期間が満了する日の6月前から1月前までの間に申請しなければならない","更新講習は有効期間が満了する日の1年前までに修了すればよい"],"explanation":"更新には、申請日以前3月以内に登録更新講習機関の更新講習を修了し、満了日の6月前から1月前までの間に申請することが必要である。講習不要や満了後の申請、1年前の修了では要件を満たさない。","id":45,"note":"教則第3章 3.1.2（5）3）p.29","question":"技能証明の更新手続きとして、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["技能証明書の携帯は任意である","限定をされた種類・方法以外でも、常時自由に特定飛行を行える","特定飛行を行う場合には技能証明書を携帯しなければならず、限定をされた種類の無人航空機又は飛行の方法でなければ特定飛行を行ってはならない（許可・承認を受けた場合を除く）"],"explanation":"技能証明を受けた者は特定飛行の際に技能証明書を携帯し、限定の範囲内で飛行しなければならない。また身体状態に応じて付された条件（眼鏡の着用等）がある場合はその範囲内で飛行する。携帯任意や限定外の自由な飛行は認められない。","id":46,"note":"教則第3章 3.1.2（5）4）p.29","question":"技能証明を受けた者の義務として、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["空港の敷地の上空のみを指す","進入表面、転移表面、水平表面、延長進入表面、円錐表面、外側水平表面の上空の空域など、空港やヘリポート等の周辺に設定された空域を指す","空港から半径9km以内の地表全域を指す"],"explanation":"飛行が禁止される空港等の周辺の空域は、進入表面等の上空の空域や、飛行場周辺で国土交通大臣が告示で定める空域である。敷地の上空のみに限られず、半径による一律の定めでもない。","id":47,"note":"教則第3章 3.1.2（2）1）a p.14","question":"原則として飛行が禁止される「空港等の周辺の空域」の説明として、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["進入表面等の上空の空域に加え、進入表面若しくは転移表面の下の空域又は空港の敷地の上空の空域についても飛行禁止空域となっている","他の空港と扱いは変わらず、敷地の上空は飛行できる","飛行禁止の範囲が他の空港より狭くなっている"],"explanation":"新千歳・成田・東京国際・中部国際・関西国際・大阪国際・福岡・那覇の各空港では、進入表面等の上空に加えて表面の下の空域や敷地の上空も飛行禁止となっている。範囲が狭くなることはない。","id":48,"note":"教則第3章 3.1.2（2）1）a p.14","question":"離着陸が頻繁に実施される新千歳空港などの主要8空港における飛行禁止空域について、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["人口集中地区の許可があれば飛行できる","150m以上の空域の許可があれば飛行できる","空港等の周辺・150m以上・人口集中地区の飛行許可があっても、緊急用務空域を飛行させることはできない"],"explanation":"緊急用務空域では原則として無人航空機の飛行が禁止され、他の空域の飛行許可を受けていても飛行させることはできない。","id":49,"note":"教則第3章 3.1.2（2）1）b p.15","question":"緊急用務空域に関する取扱いとして、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["緊急用務空域では、重量100g未満の模型航空機は飛行できる","操縦者は飛行開始前に、当該空域が緊急用務空域に該当するか否かを確認することが義務付けられている","緊急用務空域は一度指定されると恒常的に効力を持つ"],"explanation":"緊急用務空域は災害等の都度、国土交通省が指定してホームページ等で公示するもので、模型航空機も飛行禁止の対象となる。操縦者には飛行開始前の確認が義務付けられている。","id":50,"note":"教則第3章 3.1.2（2）1）b p.15","question":"緊急用務空域について、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["海抜高度ではなく、飛行している直下の地表又は水面からの高度差が150m以上の空域を指す","海抜高度が150m以上の空域を指す","離陸地点の標高からの高度差が150m以上の空域を指す"],"explanation":"150m以上の飛行禁止空域は直下の地表・水面からの高度差で判断する。そのため起伏の激しい地形では意図せず150m以上の高度差になるおそれがあり、海抜高度で判断するのは誤りである。","id":51,"note":"教則第3章 3.1.2（2）1）c p.15","question":"「高度150m以上の飛行禁止空域」の判断基準として、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["毎年実施される国勢調査の結果に基づき設定される","現在は平成27年の国勢調査の結果に基づく地区が適用されている","5年ごとに実施される国勢調査の結果から一定の基準により設定され、現在は令和2年の国勢調査の結果に基づく地区が適用されている"],"explanation":"人口集中地区は5年ごとの国勢調査の結果から設定され、現在適用されているのは令和2年の国勢調査に基づく地区である。毎年の調査や平成27年の結果に基づくものではない。","id":52,"note":"教則第3章 3.1.2（2）1）d p.15","question":"人口集中地区（DID）の設定について、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["人口集中地区であれば工業専用地域でも必ず許可が必要である","都市計画法の工業専用地域内の区域において飛行させる場合には、DIDに係る許可手続き等が不要である","工業専用地域では夜間飛行も承認なしに行える"],"explanation":"DIDの上空でも、工業専用地域内の区域についてはDIDに係る許可手続き等が不要とされている。ただしこの例外はDIDに関するもので、夜間飛行の承認まで不要になるものではない。","id":53,"note":"教則第3章 3.1.2（2）1）d p.15","question":"人口集中地区と工業専用地域の関係として、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["国立天文台が発表する日の出の時刻から日の入りの時刻までの間を指す","午前6時から午後6時までの間を指す","各地方公共団体が条例で定める時刻の間を指す"],"explanation":"昼間（日中）とは国立天文台が発表する日の出から日の入りの時刻までを指し、それ以外の夜間飛行が規制対象となる。固定した時刻や条例による定めではない。","id":54,"note":"教則第3章 3.1.2（2）2）a p.15","question":"規制対象となる夜間飛行の判断に関わる「昼間（日中）」の定義として、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["補助者が機体を見ていれば目視に含まれる","双眼鏡やモニター（FPVを含む）による監視も目視に含まれる","飛行させる者が自分の目で見ることを指し、双眼鏡・モニターによる監視や補助者による監視は含まない（眼鏡やコンタクトレンズの使用は含まれる）"],"explanation":"目視により常時監視とは本人が自分の目で見ることであり、双眼鏡・モニター・補助者による監視は含まれない。一方、眼鏡やコンタクトレンズの使用は目視に含まれる。","id":55,"note":"教則第3章 3.1.2（2）2）b p.15","question":"「目視により常時監視」の考え方として、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["モニターを一度でも確認すれば目視外飛行に該当する","バッテリー残量を確認する目的等で一時的に目を離してモニターを確認することは、目視飛行の範囲内となる","補助者に監視を任せている間は目視飛行に該当する"],"explanation":"安全な飛行のためバッテリー残量確認等の目的で一時的にモニターを見ることは目視飛行の範囲内である。補助者による監視は目視には含まれない。","id":56,"note":"教則第3章 3.1.2（2）2）b p.15-16","question":"目視飛行の範囲に関する説明として、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["第三者又は第三者の物件を指し、無人航空機を飛行させる者及びその関係者並びにこれらの者が所有又は管理する物件は該当しない","飛行させる者本人も含めた全ての人と物件を指す","人だけを指し、物件は距離の対象に含まれない"],"explanation":"30mの距離を保つ対象の「人又は物件」は第三者とその物件であり、飛行させる者やその関係者、それらが所有・管理する物件は含まれない。人だけでなく物件も対象である。","id":57,"note":"教則第3章 3.1.2（2）2）c p.16","question":"人又は物件との間に30m以上の距離を保つべきとされる「人又は物件」の範囲として、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["土地（地面）","信号機や街灯","ビルや住居などの工作物"],"explanation":"土地や樹木・雑草などの自然物は「物件」に該当しない。信号機や街灯は工作物として物件に該当し、車両等やビル・住居・橋梁・鉄塔・電線なども物件の例である。","id":58,"note":"教則第3章 3.1.2（2）2）c p.16","question":"30mの距離を保つ対象となる「物件」に該当しないものはどれか。"},
+{"answer":2,"category":"規則","choices":["信号待ちや混雑により自然発生的に生じた人混みの上空","関係者のみが参加する催しの上空","プロスポーツの試合や屋外コンサートなど、特定の場所や日時に開催される多数の者が集まる催しの上空"],"explanation":"多数の者の集合する催しとは、特定の場所や日時に開催される多数の者が集まるものを指し、祭礼・縁日・展示会のほか、プロスポーツの試合や屋外コンサート等が該当する。自然発生的な人混みや関係者のみの催しは該当しない例とされている。","id":59,"note":"教則第3章 3.1.2（2）2）d p.16","question":"「多数の者の集合する催し」に該当するものはどれか。"},
+{"answer":1,"category":"規則","choices":["飛行許可・承認を取得していれば、そのまま飛行を継続してよい","直ちに飛行を停止し、飛行経路の変更や安全を損なうおそれがない場所への着陸などの必要な措置を講じなければならない","催しが終わるまでその場でホバリングを続ける"],"explanation":"飛行予定経路下で想定していない催しが開催されることが明らかになり、第三者の立入り等を確認したときは、許可・承認の有無によらず直ちに飛行を停止し、経路変更や安全な場所への着陸等の措置を講じなければならない。","id":60,"note":"教則第3章 3.1.2（2）2）d p.16","question":"飛行中に、経路下で想定していなかった多数の者の集合する催しが開催されていることが判明した場合の対応として、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["無人航空機の飛行のために必要な燃料や電池は、危険物に該当する","パラシュートを開傘するために必要な火薬類や高圧ガスは、危険物に該当する","火薬類、高圧ガス、引火性液体、放射性物質などが危険物に該当するが、飛行のため当該無人航空機で輸送する燃料や電池などは危険物の対象とならない"],"explanation":"危険物には火薬類・高圧ガス・引火性液体・可燃性物質・毒物類・放射性物質・腐食性物質などが該当する。ただし飛行に必要な燃料や電池、安全装置のパラシュート開傘用の火薬類・高圧ガス、業務用機器の電池は対象とならない。","id":61,"note":"教則第3章 3.1.2（2）2）e p.17","question":"危険物の輸送における「危険物」の考え方として、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["物件の投下とは、固体の物件を落下させる行為のみを指す","水や農薬等の液体や霧状のものの散布も物件の投下に含まれる","輸送した物件を地表に置く行為も物件の投下に含まれる"],"explanation":"物件の投下には液体や霧状のものの散布も含まれる。一方、対象物件を落下させずに地上の人員に受け渡す行為や、輸送した物件を地表に置く行為は投下に含まれない。","id":62,"note":"教則第3章 3.1.2（2）2）f p.17","question":"「物件の投下」の範囲として、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["国や地方公共団体又はこれらから依頼を受けた者が捜索又は救助を目的として飛行させる場合には、飛行の空域及び方法の規制が適用されない","災害時であれば、誰が行う飛行でも規制が適用されない","民間のボランティアが独自に行う被災地支援の飛行にも特例が適用される"],"explanation":"捜索・救助の特例は、国や地方公共団体又はその依頼を受けた者による緊急性を要する飛行が対象である。国や自治体に関わらない独自の活動は特例の対象とならず、許可・承認等の手続きが必要である。","id":63,"note":"教則第3章 3.1.2（2）3）a p.17","question":"捜索又は救助のための特例について、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["高層構造物の周辺では、高度にかかわらず一切の手続きが不要になる","煙突や鉄塔などの高層構造物から30m以内の空域は、高度150m以上の空域であっても飛行禁止空域から除外される。ただし構造物の関係者以外の飛行は、第三者又はその物件から30m以内の飛行に係る手続き等が必要となる","構造物の上空は全て飛行禁止空域から除外される"],"explanation":"航空機の飛行が想定されない高層構造物の周辺30m以内の空域は、150m以上でも禁止空域から除外される。ただし関係者以外は30m未満の飛行に関する手続き等が必要であり、手続きが全面的に不要になるわけではない。","id":64,"note":"教則第3章 3.1.2（2）3）b p.17-18","question":"高度150m以上の空域の例外として、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["係留すれば、空港等の周辺の空域でも許可なく飛行できる","係留すれば、高度150m以上の空域でも許可なく飛行できる","十分な強度を有する紐等（30m以下）で係留し、第三者の立入管理等の措置を講じて飛行させる場合は、人口集中地区、夜間飛行、目視外飛行、第三者から30m以内の飛行及び物件投下に係る手続き等が不要である"],"explanation":"係留の例外で不要となるのは、人口集中地区・夜間・目視外・30m以内・物件投下に関する手続き等である。空港周辺や150m以上の空域の許可まで不要になるものではない。","id":65,"note":"教則第3章 3.1.2（2）3）c p.18","question":"紐等で係留した場合の例外として、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["自動車等の移動する物件に紐等を固定したり、人が紐等を持って移動しながら飛行させる行為（えい航）は、係留には該当しない","人が紐を持って移動しながら飛行させても係留に該当する","紐の長さが30mを超えても係留に該当する"],"explanation":"移動する物件への固定や人が紐を持って移動するえい航は係留に該当しない。係留の例外は十分な強度を有する紐等（30m以下）による係留が前提である。","id":66,"note":"教則第3章 3.1.2（2）3）c p.18","question":"係留の例外に関する説明として、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["操縦者や補助者など、飛行の安全確保に必要な要員も第三者に該当する","操縦者、操縦する可能性のある者、補助者など飛行に直接的に関与している者は、第三者に該当しない","飛行目的を聞いたことがある者は全員、第三者に該当しない"],"explanation":"第三者とは飛行に直接的又は間接的に関与していない者をいい、操縦者や補助者などの直接関与者は第三者に該当しない。単に目的を聞いただけでは間接関与者とはならず、共通の認識や指示・注意を受けていること等が求められる。","id":67,"note":"教則第3章 3.1.2（2）5）a p.18","question":"「第三者」の定義として、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["第三者の直上のみを指し、落下の可能性のある領域は含まれない","第三者が屋内にある場合も、常に第三者上空とみなされる","第三者の直上だけでなく、機体の落下距離を踏まえ、落下する可能性のある領域に第三者が存在する場合は第三者上空にあるものとみなされる"],"explanation":"第三者上空は直上に限らず、製造者等が保証した落下距離を踏まえた落下可能性領域に第三者がいる場合も含む。一方、第三者が屋内や停止中の車両内など遮蔽物に保護されている場合は第三者上空とはみなされない。","id":68,"note":"教則第3章 3.1.2（2）5）a p.19","question":"「第三者上空」の考え方として、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["警察官等は、規定に違反して小型無人機等の飛行を行う者に対し、機器の退去その他の必要な措置をとることを命ずることができ、やむを得ない限度において飛行の妨害、破損その他の必要な措置をとることもできる","警察官等ができるのは口頭で注意することのみで、退去を命ずることはできない","違反者への措置は航空法に基づく許可を取り消すことのみであり、飛行中の機体への措置は認められていない"],"explanation":"小型無人機等飛行禁止法では、警察官等は違反して飛行を行う者に対し、機器の退去その他の必要な措置を命ずることができ、やむを得ない限度で飛行の妨害や破損等の措置もとることができる。なお、対象施設の敷地・区域の上空（レッド・ゾーン）で飛行した者は1年以下の拘禁刑又は50万円以下の罰金に処せられる。","id":69,"note":"教則第3章 3.2（小型無人機等飛行禁止法）p.31","question":"小型無人機等飛行禁止法に違反する飛行に対する措置について、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["カテゴリーⅢ飛行に該当し、立入管理措置は一切不要となる","カテゴリーⅡ飛行（レベル3飛行）に該当し、機上カメラによる確認で補助者の配置や看板の設置等を代替するもので、2023年12月に新設された","カテゴリーI飛行に該当し、手続きは一切不要である"],"explanation":"レベル3.5飛行は、デジタル技術（機上カメラ）の活用、技能証明の保有、保険への加入を条件に、立入管理措置の一部を機上カメラ確認に代替し、移動中の車両等の上空の一時的な横断を可能としたもので、カテゴリーⅡ飛行に該当する。立入管理措置そのものが不要になるわけではない。","id":70,"note":"教則第3章 3.1.2（2）5）c p.19-20","question":"レベル3.5飛行の位置づけとして、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["機上カメラと地上のモニター等で飛行経路直下等に第三者の立入りがないことを確認できること、目視内飛行の限定解除を受けた技能証明を保有していること、第三者賠償責任保険に加入していること","機体認証を受けていれば、技能証明や保険は不要であること","補助者を通常のレベル3飛行より多く配置すること"],"explanation":"レベル3.5飛行には、機上カメラ等による第三者の立入り確認、目視内飛行の限定解除を受けた技能証明の保有、十分な補償が可能な第三者賠償責任保険への加入が必要である。また、歩行者等の第三者上空の飛行を認めるものではない。","id":71,"note":"教則第3章 3.1.2（2）5）c p.20","question":"レベル3.5飛行の実施に求められる要件として、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["航空機と無人航空機が接近する場合、航空機側が無人航空機を回避するのが原則である","無人航空機の方が小さいため、航空機側から容易に視認して回避できる","航空機は無人航空機に対して進路権を有しており、飛行前に航行中の航空機を確認した場合は飛行させず、飛行中に確認した場合は無人航空機を地上に降下させるなどの措置を講じる"],"explanation":"航空機側から無人航空機を視認し回避することは困難で、無人航空機の方が機動性が高いことから、航空機が進路権を有し、無人航空機側が回避する。飛行前に航空機を確認したら飛行せず、飛行中なら降下等の措置を取る。","id":72,"note":"教則第3章 3.1（3）1）p.10","question":"航空機と無人航空機の進路権と回避の考え方として、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["計器飛行方式（IFR）は操縦者の判断のみに基づき飛行する方式である","有視界飛行方式（VFR）は計器飛行方式以外の飛行の方式で、操縦者の判断に基づき飛行する方式であり、小型機や回転翼航空機が多く用いる","旅客機は通常、有視界飛行方式（VFR）で飛行する"],"explanation":"IFRは航空交通管制機関の指示等に常時従う方式で、高速・高高度の旅客機が通常用いる。VFRはIFR以外の方式で操縦者の判断に基づき飛行し、小型機や回転翼航空機に多い。なお空港周辺ではVFRの航空機も管制機関の指示等に従う必要がある。","id":73,"note":"教則第3章 3.1（3）2）p.11","question":"航空機の飛行方式について、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["航空交通管制区は、地表又は水面から200m以上の高さの空域のうち国が指定した空域である","航空交通管制区は、地表から150m以下の空域である","航空交通管制圏では、航空交通管制機関と連絡を取る必要はない"],"explanation":"管制区は地表・水面から200m以上の空域のうち国が指定したもので、この空域をIFRで飛行する航空機は管制機関と常時連絡を取り指示に従う。管制圏は離着陸が頻繁な空港等の周辺空域で、飛行する全ての航空機が管制機関と連絡を取り指示に従わなければならない。","id":74,"note":"教則第3章 3.1（3）6）a p.12","question":"航空機の管制区域について、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["模型航空機は航空法の規制を一切受けない","航空交通管制圏等における模型航空機の飛行は禁止されており、空港等の周辺・航空路内の空域（高度150m以上）・高度250m以上の空域で飛行させる場合は国土交通省への事前の届出が必要である","模型航空機を飛行させる場合は、常に機体の登録が必要である"],"explanation":"100g未満を含む模型航空機も航空法で規制され、管制圏・情報圏・特別管制空域等や緊急用務空域では飛行が禁止される。また空港等の周辺、航空路内の150m以上の空域、高度250m以上の空域では事前届出が必要である。登録制度の対象ではない。","id":75,"note":"教則第3章 3.1（3）7）p.12-13","question":"模型航空機に対する航空法の規制として、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["飛行前の確認は、機体の外観を見るだけで足りる","気象情報の確認は飛行開始後に行えばよい","機体の状況（取付状況、損傷・歪み、各系統の作動状況等）、飛行空域と周囲の状況、気象情報、燃料・バッテリー残量、リモートID機能の作動状況を確認した後に飛行させる"],"explanation":"飛行前には、外部・作動点検による機体確認、空域と周囲の状況（航空機や第三者、手続きの状況、緊急用務空域の該当有無等）、気象、燃料・バッテリー残量、リモートIDの作動状況を確認しなければならない。外観のみや開始後の気象確認では不十分である。","id":76,"note":"教則第3章 3.1.2（3）1）b p.21","question":"飛行前の確認として、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["体内に保有するアルコールが微量であっても、アルコールを保有する状態では飛行を行ってはならない","アルコール濃度が一定以下であれば飛行させてよい","薬物とは麻薬や覚せい剤等の規制薬物のみを指し、医薬品は含まれない"],"explanation":"アルコールの影響は体質や体調により異なるため、濃度の程度にかかわらず体内にアルコールを保有する状態では飛行してはならない。また薬物には医薬品も含まれる。","id":77,"note":"教則第3章 3.1.2（3）1）a p.21","question":"アルコール又は薬物の影響下での飛行禁止について、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["飛行中の他の無人航空機を確認しても、調整や間隔の確保は不要である","飛行中の他の無人航空機を確認した場合は、安全な間隔を確保して飛行させ、接近・衝突のおそれがある場合は地上に降下させるなどの措置を取り、飛行日時・経路・高度について相手と調整を行う","他の無人航空機を確認した場合は、直ちに物件を投下して軽量化する"],"explanation":"飛行中に他の無人航空機を確認した場合は安全な間隔を確保し、衝突のおそれがあれば降下等の措置を取り、相手と調整を行う。飛行前に他の無人航空機を確認した場合も同様に調整する。調整不要や物件投下は誤りである。","id":78,"note":"教則第3章 3.1.2（3）1）c p.21-22","question":"他の無人航空機との衝突防止について、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["人に向かって無人航空機を急接近させることは、操縦技術の範囲内で許される","高調音を発する飛行は、昼間であれば迷惑な方法に該当しない","飛行上の必要がないのに高調音を発し、又は急降下するなど、他人に迷惑を及ぼすような方法で飛行させてはならない"],"explanation":"飛行上の必要がない高調音や急降下、人への急接近など他人に迷惑を及ぼす方法での飛行は禁止されている。昼間であることは免除の理由にならない。","id":79,"note":"教則第3章 3.1.2（3）1）d p.22","question":"他人に迷惑を及ぼす方法での飛行について、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["登録を受けた無人航空機の使用者は、整備及び必要に応じて改造をし、安全上の問題から登録を受けることができない機体とならないよう維持し、登録記号の表示も維持しなければならない","整備や改造は製造者に任せればよく、使用者の義務はない","登録記号の表示は、登録直後だけでよく、その後は維持しなくてよい"],"explanation":"使用者は整備・改造により登録できない機体とならないよう維持する義務があり、登録記号の表示の維持も含まれる。製造者任せや表示の不維持は義務に反する。","id":80,"note":"教則第3章 3.1.2（3）1）e p.22","question":"登録を受けた無人航空機の使用者の義務として、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["人の負傷は程度を問わず全て事故に該当する","無人航空機による人の死傷については重傷以上が対象であり、物件の損壊については第三者の所有物を対象に、損傷の規模や損害額を問わず全ての損傷が対象となる","物件の損壊は、損害額が一定以上の場合のみ事故に該当する"],"explanation":"事故のうち人の死傷は重傷以上が対象だが、物件の損壊は第三者の所有物について規模や金額を問わず全て対象となる。また航空機との衝突・接触（いずれか又は両方に損傷が確認できるもの）も事故に該当する。重傷に至らない人の負傷は重大インシデント側に含まれる。","id":81,"note":"教則第3章 3.1.2（3）1）f p.22","question":"無人航空機の「事故」の範囲として、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["飛行中にバッテリー残量が少なくなった事態","飛行中にプロペラを交換した事態","飛行中航空機との衝突・接触のおそれがあった事態、重傷に至らない人の負傷、無人航空機の制御が不能となった事態、飛行中に無人航空機が発火した事態"],"explanation":"重大インシデントには、航空機との衝突・接触のおそれ、重傷に至らない人の負傷、制御不能、飛行中の発火などが含まれ、国土交通大臣への報告が義務付けられている。バッテリー低下やプロペラ交換自体は該当しない。","id":82,"note":"教則第3章 3.1.2（3）1）f p.22-23","question":"重大インシデントとして国土交通大臣への報告が義務付けられる事態はどれか。"},
+{"answer":0,"category":"規則","choices":["通報した飛行計画に従って特定飛行をしなければならず、国土交通大臣から日時又は経路の変更など必要な措置を講ずるよう指示を受けた場合は、安全を確保するためにやむを得ない場合を除き、その指示に従わなければならない","飛行計画は通報すれば足り、実際の飛行は操縦者の判断で計画と異なる日時や経路で行ってよい","国土交通大臣からの変更の指示は努力目標であり、従わなくても差し支えない"],"explanation":"飛行計画を通報した者は、その計画に従って特定飛行をしなければならない。国土交通大臣は安全確保のため必要と認めるときに日時又は経路の変更等の指示を行う場合があり、指示を受けた者は、安全を確保するためにやむを得ない場合を除き、従わなければならない。","id":83,"note":"教則第3章 3.1.2（3）2）a p.23","question":"通報した飛行計画に従って飛行することについて、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["飛行日誌は紙の形態でなければならず、電子データは認められない","飛行日誌は紙又は電子データの形態を問わないが、特定飛行を行う場合は携行し、速やかに参照や提示できるようにする必要がある","飛行日誌への記載は飛行記録のみで足りる"],"explanation":"飛行日誌は形態を問わないが、特定飛行では携行が義務付けられ、速やかな参照・提示ができる必要がある。記載事項は飛行記録のほか、日常点検記録と点検整備記録も含まれる。","id":84,"note":"教則第3章 3.1.2（3）2）b p.23","question":"飛行日誌の取扱いとして、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["機体認証を受けた機体は、使用の条件を超えて飛行してもよい","整備は使用者の自由な方法で行ってよい","機体認証を受けた無人航空機を飛行させる者は、使用条件等指定書で指定された使用の条件（最大離陸重量、飛行可能高度、飛行可能速度等）の範囲内で特定飛行し、使用者は無人航空機整備手順書に従って整備しなければならない"],"explanation":"機体認証では飛行規程に基づく限界事項等が使用の条件として指定され、その範囲内で特定飛行しなければならない。また使用者は整備手順書（メーカーの取扱説明書等）に従い整備し、安全基準に適合するよう維持する義務がある。","id":85,"note":"教則第3章 3.1.2（3）3）p.24","question":"機体認証を受けた無人航空機に関するルールとして、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["定期的な点検・整備、飛行させる者の技能の維持、飛行前の確認、安全管理体制、事故等発生時の連絡体制の整備などに関する事項を記載した飛行マニュアルを作成し遵守しなければならない","飛行マニュアルの作成は任意であり、口頭で申し合わせれば足りる","飛行マニュアルには飛行経路の地図だけを記載すれば足りる"],"explanation":"カテゴリーIIB飛行を技能証明・機体認証により手続きなく行う場合は、安全確保措置として、点検・整備、技能維持、飛行前確認、安全管理体制、事故時の連絡体制等を記載した飛行マニュアルを作成し遵守しなければならない。","id":86,"note":"教則第3章 3.1.2（4）1）p.27","question":"カテゴリーIIB飛行における安全確保措置（飛行マニュアル）について、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["登録を受けていない無人航空機を飛行させたときは、10万円以下の罰金である","アルコール又は薬物の影響下で飛行させたときは、罰則はない","事故が発生した場合に飛行を中止し負傷者を救護するなどの危険防止措置を講じなかったときは、2年以下の懲役又は100万円以下の罰金である"],"explanation":"危険防止措置を講じなかった場合の罰則は2年以下の懲役又は100万円以下の罰金で、最も重い部類である。無登録の飛行は1年以下の懲役又は50万円以下の罰金、アルコール・薬物の影響下の飛行は1年以下の懲役又は30万円以下の罰金であり、いずれも罰則の対象となる。","id":87,"note":"教則第3章 3.1.2（3）4）p.24","question":"罰則について、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["点数制ではなく、一度の違反で直ちに技能証明が取り消される","点数は処分事由ごとに一律で、個別事情による加減は行われない","点数制が採用され、処分等区分表では1〜2点が口頭注意、15点以上が技能証明の効力の取消となる"],"explanation":"行政処分は点数制で、処分事由の点数を基本に個別事情や過去の処分歴により加減する。区分は1〜2点で口頭注意、3〜5点で文書警告、6〜8点で停止3月、9〜11点で停止6月、12〜14点で停止1年、15点以上で取消である。一律取消や加減なしという扱いはない。","id":88,"note":"教則第3章 3.1.2（3）5）p.24-25","question":"技能証明に係る行政処分の点数制について、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["小型無人機は大きさや重さにかかわらず対象となり、100g未満のものも含まれる","小型無人機は航空法の無人航空機と同じく100g以上のもののみが対象である","気球やハンググライダーなどの特定航空用機器は対象に含まれない"],"explanation":"小型無人機等飛行禁止法の小型無人機は、航空法の無人航空機と異なり大きさや重さにかかわらず対象で、100g未満も含まれる。気球・ハンググライダー・パラグライダー等の特定航空用機器も対象である。","id":89,"note":"教則第3章 3.2 小型無人機等飛行禁止法（2）p.29-30","question":"小型無人機等飛行禁止法の対象について、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["対象施設は国会議事堂などの国の重要な施設のみである","重要施設の敷地・区域の上空（レッド・ゾーン）及びその周囲おおむね300mの上空（イエロー・ゾーン）で飛行が禁止され、対象には外国公館、防衛関係施設、指定された空港、原子力事業所も含まれる","航空法の飛行許可を受ければ、重要施設の上空でも飛行できる"],"explanation":"飛行禁止の対象施設は国の重要な施設等のほか、外国公館等、防衛関係施設、指定空港、原子力事業所などであり、レッド・ゾーンと周囲おおむね300mのイエロー・ゾーンで飛行が禁止される。航空法の許可・承認や機体認証・技能証明を取得しても飛行させることはできない。","id":90,"note":"教則第3章 3.2 小型無人機等飛行禁止法（3）p.30","question":"小型無人機等飛行禁止法の飛行禁止区域について、正しいものはどれか。"},
+{"answer":2,"category":"規則","choices":["例外に当たる飛行であれば、関係機関への通報は不要である","対象防衛関係施設や対象空港のレッド・ゾーンでは、土地の所有者等の飛行であれば管理者の同意は不要である","飛行禁止の例外に当たる場合でも、対象施設及びその周囲おおむね300mの周辺地域の上空で飛行させる場合は、都道府県公安委員会等へ通報しなければならない"],"explanation":"例外（施設管理者やその同意を得た者、土地所有者等、国・地方公共団体の業務による飛行）に当たる場合でも、都道府県公安委員会等への通報が必要である。また防衛関係施設・対象空港のレッド・ゾーンでは、土地所有者等や国・自治体の業務による飛行でも施設管理者の同意が必要となる。","id":91,"note":"教則第3章 3.2 小型無人機等飛行禁止法（4）p.30-31","question":"小型無人機等飛行禁止法の例外と手続きについて、正しいものはどれか。"},
+{"answer":0,"category":"規則","choices":["微弱無線局や小電力の無線局は免許・登録が不要だが、技術基準適合証明等を受けた適合表示無線設備（技適マークのあるもの）でなければならない","免許不要の無線局であれば、技術基準に適合しない海外製の無線設備も自由に使用できる","微弱無線局とは、無線設備から500mの距離での電界強度が200μV/mを超えるものをいう"],"explanation":"微弱無線局（500mの距離で電界強度200μV/m以下）や小電力の無線局は免許・登録や無線従事者資格が不要だが、技適マークにより確認できる適合表示無線設備でなければならない。基準を超えるものは微弱無線局に当たらない。","id":92,"note":"教則第3章 3.2 電波法（2）p.32","question":"免許又は登録を要しない無線局について、正しいものはどれか。"},
+{"answer":1,"category":"規則","choices":["アマチュア無線は資格があれば業務にも自由に利用できる","アマチュア無線を無人航空機に用いる場合はアマチュア無線技士の資格とアマチュア無線局免許が必要であり、利益を目的とした仕事などの業務に利用することはできない","アマチュア無線局免許があれば、アマチュア無線技士の資格は不要である"],"explanation":"アマチュア無線は金銭上の利益のためでなく個人的な興味による自己訓練・通信・技術研究のためのもので、業務利用はできない。用いる場合は資格と局免許の両方が必要である。","id":93,"note":"教則第3章 3.2 電波法（3）p.32","question":"無人航空機におけるアマチュア無線の利用について、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["飛行速度が速くエネルギー効率が高いため、長距離・長時間の飛行が可能である","垂直離着陸とホバリングが可能で、狭い場所からでも離陸できる","推力を失うと滑空できず、その場で直ちに墜落する"],"explanation":"飛行機は翼で揚力を得て自重を支えるため少ないエネルギーで飛行でき、高速・長距離・長時間飛行が可能である。回転翼のようなホバリングや垂直離着陸はできず、推力を失っても滑空状態になればすぐには墜落しないため、他の選択肢は誤りである。","id":94,"note":"教則第4章 4.1 p.34","question":"飛行機が回転翼航空機と比べて優れている点として、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["速度を下げれば下げるほど揚力が増し、安定して飛行できる","最低速度は機体重量が増えても変化しない","安全に飛行できる最低速度が決められており、それ未満の低速飛行はできない"],"explanation":"飛行機には安全に飛行できる最低速度があり、それ未満では飛行できない。速度を落とすと揚力を得るために迎角を大きくしなければならず、大きすぎると失速する。また最低速度は機体重量が増えると増加し、例えば機体重量が2倍になると最低速度は√2≒1.4倍になる（教則p.34、p.40）。したがって、最低速度が重量によらず変化しないという選択肢も誤りである。","id":95,"note":"教則第4章 4.1 p.34、4.3.5 p.40","question":"飛行機の飛行速度に関する注意点として、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["揚力も同時に失われ、直ちに垂直に落下する","滑空飛行状態になれば、すぐには墜落しない","滑空できるため、落下地点を狭い範囲に正確に抑えられる"],"explanation":"適切な設計の飛行機は推力を失っても滑空飛行に移ればすぐには墜落しない。ただし滑空するため、不時着する場合の落下地点を狭い範囲に抑えることはできないため、その選択肢は誤りである。","id":96,"note":"教則第4章 4.1 p.34","question":"飛行機が飛行中に推力を失った場合について、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["エレベーターはヨー方向、エルロンはピッチ方向、ラダーはロール方向を担う","エルロンは推進パワー、スロットルはロール方向を担う","エレベーターはピッチ方向、エルロンはロール方向、ラダーはヨー方向を担う"],"explanation":"飛行機はエレベーター（上下ピッチ方向）、エルロン（左右ロール方向）、ラダー（左右ヨー方向）、スロットル（推進パワー）の複合的な操縦で飛行する。他の組合せは役割の対応が入れ替わっており誤りである。","id":97,"note":"教則第4章 4.1 p.34","question":"飛行機の操縦に用いる舵とスロットルの役割の組合せとして、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["横移動はバンクターン（旋回）によって行う","ローター推力を横に傾けてそのまま横移動する","後退や横移動もホバリングしながら自由に行える"],"explanation":"飛行機は推力で前進し揚力を得るため、回転翼航空機と違いホバリングや後退、横移動はできない。横方向の移動はバンクターンで行うため、他の選択肢は誤りである。","id":98,"note":"教則第4章 4.1 p.34","question":"飛行機の横方向への移動について、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["垂直離着陸、ホバリング、低速飛行が可能だが、大きなエネルギー消費を伴い風の影響を受けやすい","飛行機よりもエネルギー効率が高く、風の影響をほとんど受けない","ホバリングは揚力を必要としないため、エネルギー消費が小さい"],"explanation":"ヘリコプターは垂直離着陸やホバリング、低速飛行が可能だが大きなエネルギー消費を伴い、風の影響を受けやすい。他の選択肢はエネルギー効率や風の影響についての記述が逆であり誤りである。","id":99,"note":"教則第4章 4.1 p.35","question":"回転翼航空機（ヘリコプター）の特徴として、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["マルチローター型の方がローター直径が大きく、効率がよい","ヘリコプター型は1組のローターで揚力を発生させるためローター直径が大きく、空力的に効率よく揚力を得られる","両者はローターの数も直径も全く同じである"],"explanation":"ヘリコプター型は1組のローターで揚力を発生させるため、マルチローターに比べローター直径が大きく、空力的に効率よく揚力を得ることができる。他の選択肢は大小関係が逆、または事実と異なる。","id":100,"note":"教則第4章 4.1 p.35","question":"ヘリコプター型とマルチローター型のローターの違いとして、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["ローターの回転面を傾けたりローターピッチ角を変えたりするために、スワッシュプレート等の機構が必要である","ローターは固定されており、回転面やピッチ角を変える機構は不要である","機体を前後左右に運動させるのはテールローターのみで行う"],"explanation":"ヘリコプターでは、機体を前後左右に運動させるためにローター回転面を傾け、上昇・降下のためにローターピッチ角を変える機構（スワッシュプレート等）が必要で、構造的に複雑である。テールローターは反トルクの相殺やヨー方向の操縦に用いるものである。","id":101,"note":"教則第4章 4.1 p.35","question":"回転翼航空機（ヘリコプター）に必要な機構について、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["回転翼航空機のように垂直離着陸が可能であり、巡行中は飛行機のように前進飛行ができる、両方の特徴を組み合わせた機体である","垂直離着陸はできず、離着陸には必ず滑走路が必要な機体である","ホバリングのみが可能で、前進飛行はできない機体である"],"explanation":"パワードリフト機は、回転翼航空機のように垂直離着陸が可能でありながら、巡行中は飛行機のように前進飛行が可能となる、両方の特徴を組み合わせた機体である。","id":102,"note":"教則第4章 4.1 p.34","question":"パワードリフト機（Powered-lift）について、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["ローター数4の機体はオクトコプターと呼ばれる","ローター数8の機体はクワッドコプターと呼ばれる","ローター数6の機体はヘキサコプターと呼ばれる"],"explanation":"呼称はローター数4がクワッドコプター、6がヘキサコプター、8がオクトコプターである。したがって数4や8への対応付けは誤りである。","id":103,"note":"教則第4章 4.1 p.35","question":"ローターの数によるマルチローターの呼称として、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["故障に対する耐性は下がるが、飛行速度が大幅に上がる","ペイロードは減るが、エネルギー消費が大幅に減る","故障に対する耐性が向上し、ペイロード（積載可能重量）が増える"],"explanation":"モーター性能を同一とした場合、ローター数が多いほど故障に対する耐性が向上し、ペイロードが増える。他の選択肢のような速度や消費に関する効果は教則に記載がなく、耐性・ペイロードの方向も逆である。","id":104,"note":"教則第4章 4.1 p.35","question":"マルチローターにおいてローター数が多いことの利点として、正しいものはどれか（モーター性能が同一の場合）。"},
+{"answer":1,"category":"システム","choices":["一部のローターだけを回転させれば上昇できる","全ローターの回転数を上げて機体重量以上の揚力を得ると上昇し、揚力と重量が釣り合うとホバリングとなり、回転数を下げると降下する","回転数を下げると揚力が増して上昇する"],"explanation":"マルチローターは全ローターを回転させ、回転数増加で重量以上の揚力を得て上昇し、釣り合えばホバリング、回転数を下げれば降下する。一部だけの回転や、回転数を下げて上昇するという記述は誤りである。","id":105,"note":"教則第4章 4.1 p.36","question":"マルチローターの上昇・ホバリング・降下について、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["指示した側のローターの回転数を下げ、反対側の回転数を上げることで機体が傾き、推力の合力が傾いた方向へ機体を移動させる","全ローターの回転数を一様に上げると、機体は横方向へ移動する","機体を傾けることなく、ローターの向きだけを変えて移動する"],"explanation":"前後左右移動は、指示した側のローター回転数を下げ反対側を上げることで機体が傾き、ローター推力の合力が傾くことで行われる。一様な回転数増加は上昇の動作であり、傾けずに移動するという記述も誤りである。","id":106,"note":"教則第4章 4.1 p.36","question":"マルチローターの前後・左右移動の仕組みとして、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["スロットルは上昇・降下、ラダーは機首方向の旋回、エルロンは左右移動、エレベーターは前後移動を指示する","スロットルは左右移動、ラダーは上昇・降下を指示する","エレベーターは機首方向の旋回、エルロンは前後移動を指示する"],"explanation":"マルチローターではスロットルが上昇・降下、ラダーが機首方向の旋回、エルロンが左右移動、エレベーターが前後移動に対応する。他の選択肢は対応が入れ替わっており誤りである。","id":107,"note":"教則第4章 4.1 p.36","question":"マルチローターの操縦用語の対応として、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["夜間飛行は届出のみで自由に行える","無人航空機は原則として日出から日没までの間に飛行させ、夜間に飛行させる場合は承認が必要である","日没・日出の時刻は全国一律で、地域による違いはない"],"explanation":"航空法では原則として日出から日没までの飛行とされ、それ以外の夜間の飛行には承認が必要である。日没・日出時刻は地域により異なるため事前確認が必要であり、届出のみで自由に飛行できるわけではない。","id":108,"note":"教則第4章 4.2 p.36-37","question":"夜間飛行に関する原則として、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["夜間は障害物が見えなくても、昼間と同じ経路であれば照明は不要である","離着陸地点や緊急着陸地点、飛行経路中の回避すべき障害物を視認できるよう、地上照明を当てる","地上照明は離着陸地点にだけ当てれば十分である"],"explanation":"夜間は地形や人工物等の障害物が視認できないため、離着陸地点、計画的に用意する緊急着陸地点、経路中の回避すべき障害物も視認できるよう地上照明を当てる必要がある。照明を不要とする、または離着陸地点のみとする記述は不十分で誤りである。","id":109,"note":"教則第4章 4.2 p.37","question":"夜間飛行を行う際の地上側の配慮として、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["ビジョンセンサーは夜間でも昼間と全く同じ性能を発揮する","機体のビジョンセンサーが夜間に対応していない場合、衝突回避・姿勢安定などの安全機能が使用できない可能性がある","夜間はビジョンセンサーの性能が向上するため、安全機能はより確実になる"],"explanation":"搭載ビジョンセンサーが夜間に対応していない場合は、衝突回避・姿勢安定などの安全機能が使用できない可能性がある。昼間と同性能、あるいは性能が向上するという記述は誤りである。","id":110,"note":"教則第4章 4.2 p.37","question":"夜間飛行におけるビジョンセンサーに関する注意点として、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["灯火は不要であり、代わりに機体を暗色に塗装しなければならない","灯火は送信機に取り付ければ、機体側には不要である","無人航空機の姿勢及び方向が正確に視認できる灯火を有すること。ただし飛行範囲が照明等で十分照らされている場合はこの限りでない"],"explanation":"夜間飛行の必須装備は、機体の姿勢と方向が正確に視認できる灯火であり、飛行範囲が照明等で十分照らされている場合は例外となる。灯火を不要とする記述や送信機側の灯火で足りるとする記述は誤りである。","id":111,"note":"教則第4章 4.2 p.37","question":"夜間飛行のために必要な装備として、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["位置や高度の情報は表示されず、スティック操作のみができるもの","操縦者の手元で位置、高度、速度等の情報が把握できるもの","機体情報を一切受信しない送信専用のもの"],"explanation":"夜間飛行では、送信機は操縦者の手元で位置・高度・速度等の情報が把握できるものを使用することが望ましいとされる。情報を把握できない送信機は望ましい条件を満たさない。","id":112,"note":"教則第4章 4.2 p.37","question":"夜間飛行で使用する送信機について、望ましいとされるものはどれか。"},
+{"answer":2,"category":"システム","choices":["目視外飛行でも、周囲の状況は常に肉眼で直接確認できる","目視外飛行では機体の状態を把握する手段は特に必要ない","目視外飛行では機体の状況や障害物、他の航空機等の周囲の状況を直接肉眼で確認できないため、機体のカメラや位置・速度・異常等の状態を把握することが必要である"],"explanation":"目視外飛行では直接肉眼で周囲を確認できないので、搭載カメラや機体の位置・速度・異常等の状態把握が必要である。肉眼で確認できる、把握手段は不要という記述は誤りである。","id":113,"note":"教則第4章 4.2 p.37","question":"目視外飛行と目視内飛行の違いとして、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["自動操縦システムを備え、機体の外の様子が監視できる機体であること","自動操縦システムは不要で、手動操縦のみの機体でなければならない","機体の外の様子を監視できなくても、音で判断できればよい"],"explanation":"補助者が配置された目視外飛行では、自動操縦システム及び機体の外の様子が監視できる機体が必要な装備とされる。自動操縦を不要とする、監視できなくてよいとする記述は誤りである。","id":114,"note":"教則第4章 4.2 p.37","question":"目視外飛行で周囲の安全を確認する補助者が配置された場合に必要な装備として、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["搭載カメラや機体の高度、速度、位置、不具合状況等を地上で監視できる操縦装置","高度や位置を表示せず、操縦指令だけを送る装置","不具合状況は地上で監視できない装置"],"explanation":"補助者ありの目視外飛行では、搭載カメラや機体の高度・速度・位置・不具合状況等を地上で監視できる操縦装置が必要である。監視項目を欠く装置では条件を満たさない。","id":115,"note":"教則第4章 4.2 p.37","question":"目視外飛行（補助者あり）で地上側に必要な操縦装置として、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["機体の塗色を目立たない色に変更すること","航空機からの視認性を高める灯火や塗色","灯火を取り外し、航空機から見えにくくすること"],"explanation":"補助者を配置しない場合は、航空機からの視認性を高める灯火・塗色が追加で必要となる。視認性を下げる方向の措置は逆であり誤りである。","id":116,"note":"教則第4章 4.2 p.37","question":"目視外飛行で補助者を配置しない場合に追加される装備として、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["計画上の飛行経路と飛行中の機体の位置の差を把握できる操縦装置","飛行経路と実際の位置の差は把握できなくてよい操縦装置","機体の針路や姿勢を把握できない操縦装置"],"explanation":"補助者なしの場合には、計画上の飛行経路と飛行中の機体の位置の差を把握できる操縦装置が追加で必要となるほか、針路・姿勢・高度・速度・周辺気象を把握できる操縦装置も求められる。これらを把握できない装置は条件を満たさない。","id":117,"note":"教則第4章 4.2 p.37","question":"目視外飛行で補助者を配置しない場合の追加装備として、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["飛行機も回転翼航空機も、主翼の揚力のみで重力に対抗する","飛行機では主翼に発生する揚力で、回転翼航空機ではプロペラ（ローター）による推力で重力に対抗する","回転翼航空機では主翼の揚力で、飛行機ではローターの推力で重力に対抗する"],"explanation":"飛行機は主翼の揚力で重力に対抗し、ヘリコプターやマルチローターではプロペラ（ローター）の推力によって上向きの力を生み出す。両者を逆にした記述や、どちらも主翼のみとする記述は誤りである。","id":118,"note":"教則第4章 4.3 p.38","question":"重力に対抗する上向きの力の発生方法について、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["力が釣り合うと機体は加速し続ける","機体に働く力が釣り合ったとき、機体は速度と姿勢を一定とする定常飛行を行う","定常飛行とは、推力が重力の2倍に保たれた状態をいう"],"explanation":"推力を重力以上にし姿勢を変化させて抗力に抗する中で、機体に働く力が釣り合ったときに速度と姿勢が一定の定常飛行となる。釣り合いで加速するという記述や、推力が重力の2倍という条件は誤りである。","id":119,"note":"教則第4章 4.3 p.38","question":"定常飛行（釣り合い飛行）について、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["機体の右側から空気が流入するときに正となる角である","機首を上げ下げする回転そのものを表す角である","機体の前後・上下を含む面に空気流入の向きを投影したときに前後軸とのなす角であり、下方から空気が流入するときに正である"],"explanation":"迎角は、空気流入の向きを前後・上下を含む面に投影したときの前後軸とのなす角で、下方からの流入で正となる。右側からの流入で正となるのは横滑り角であり、機首の上げ下げの回転はピッチであるため、他の選択肢は誤りである。","id":120,"note":"教則第4章 4.3 p.38","question":"迎角の定義として、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["下方から空気が流入するときに正となる角である","機体を左右に傾ける回転を表す角である","機体の前後・上下を含む面と空気流入の向きの面のなす角であり、機体右側から空気が流入するときに正である"],"explanation":"横滑り角は前後・上下を含む面と空気流入の向きの面のなす角で、右側からの流入で正となる。下方からの流入で正となるのは迎角、左右に傾ける回転はロールであるため、他の選択肢は誤りである。","id":121,"note":"教則第4章 4.3 p.38","question":"横滑り角について、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["ピッチは機首の左右の回転、ヨーは機首を上げ下げする回転である","ピッチは機首を上げ下げする回転、ロールは機体を左右に傾ける回転、ヨーは上から見たときの機首の左右の回転である","ロールは上から見たときの機首の左右の回転である"],"explanation":"姿勢はピッチ（機首の上げ下げ）、ロール（左右に傾ける）、ヨー（上から見た機首の左右の回転）で表現する。他の選択肢は各回転の対応が入れ替わっており誤りである。","id":122,"note":"教則第4章 4.3 p.38","question":"航空機の姿勢を表すピッチ、ロール、ヨーの説明として、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["エレベーターは主翼に、エルロンは垂直尾翼に、ラダーは水平尾翼にある","ピッチを変化させるエレベーターは水平尾翼に、ロールを変化させるエルロンは主翼に、ヨーを変化させるラダーは垂直尾翼にある","3つの舵はすべて主翼に配置されている"],"explanation":"飛行機ではエレベーター（昇降舵）が水平尾翼、エルロン（補助翼）が主翼、ラダー（方向舵）が垂直尾翼にある。他の配置は教則の記述と異なる。","id":123,"note":"教則第4章 4.3 p.38","question":"飛行機の舵の配置として、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["流れの方向に働く力を揚力、垂直方向に作用する力を抗力という","揚力と抗力はどちらも流れの方向に働く力である","流れる空気に対して垂直方向に作用する力を揚力、流れの方向に働く力を抗力という"],"explanation":"翼のような物体に作用する空気力のうち、流れと垂直方向の力が揚力、流れの方向の力が抗力である。両者を逆にした記述や、どちらも同方向とする記述は誤りである。","id":124,"note":"教則第4章 4.3 p.38","question":"揚力と抗力について、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["一般に迎角が増すと揚力、抗力ともに増加するが、あまり大きな迎角にすると流れが翼表面から剥離し、揚力が減じて抗力が増大し失速を招く","迎角を大きくするほど無制限に揚力が増し、失速することはない","迎角が増すと揚力は増えるが抗力は減少する"],"explanation":"迎角の増加で揚力・抗力はともに増えるが、過大な迎角では流れが剥離して揚力減少・抗力増大となり失速を招く。無制限に揚力が増える、抗力が減少するという記述は誤りである。","id":125,"note":"教則第4章 4.3 p.38","question":"迎角と揚力・抗力の関係として、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["下面の湾曲が上面より大きな翼型の方が効率よく揚力を発生できる","上面と下面が完全に平らな翼型が最も効率よく揚力を発生できる","上面の湾曲が下面より大きな翼型は効率よく揚力を発生でき、翼型やローター断面に利用される"],"explanation":"翼断面形状が上面の湾曲が下面より大きな翼型は効率よく揚力を発生できるため、翼型やローター断面に利用される。湾曲の大小を逆にした記述や平らな形状が最適とする記述は誤りである。","id":126,"note":"教則第4章 4.3 p.38","question":"効率よく揚力を発生できる翼型の特徴として、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["ペイロードの最大積載量と搭載時の飛行性能は飛行高度や大気状態によっても異なり、飛行機の場合は離着陸エリアの広さによっても異なる","最大積載量は高度や大気状態に関わらず常に一定である","機体重量が変化しても、飛行特性（安定性、飛行性能、運動性能）は変化しない"],"explanation":"ペイロードの最大積載量と飛行性能は高度・大気状態で異なり、飛行機では離着陸エリアの広さでも異なる。また機体重量が変化すると飛行特性も変化するため注意が必要であり、他の選択肢は誤りである。","id":127,"note":"教則第4章 4.3 p.39","question":"ペイロードの最大積載量と飛行性能について、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["重心位置が大きくずれても飛行特性への影響は小さい","重心位置は搭載方法を決める際に考慮しなくてよい","機体の重心位置の変化は飛行特性に大きな影響を及ぼすため、ペイロードの有無によって重心位置が著しく変化しないようにしなければならない"],"explanation":"重心位置の変化は飛行特性に大きな影響を及ぼすため、ペイロードの有無で重心位置が著しく変化しないようにする必要がある。影響が小さい、考慮不要という記述は誤りである。","id":128,"note":"教則第4章 4.3 p.39","question":"ペイロード搭載時の重心位置について、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["搭載された各種センサや送信機からの情報を処理し、機体を制御するための信号を送るシステムである","バッテリーの充電だけを管理するシステムである","センサ類はキャリブレーションが不要で、常に正確な値を示す"],"explanation":"フライトコントロールシステムはGNSS、ジャイロ、加速度、方位、高度等のセンサ情報や送信機の情報を処理し制御信号を送る。センサ類はキャリブレーションを必要とするものが多く、指定された方法で正しく行われているか常に注意が必要であり、他の選択肢は誤りである。","id":129,"note":"教則第4章 4.4 p.41","question":"フライトコントロールシステムについて、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["人工衛星の電波を受信し、機体の地球上での位置・高度を取得するデバイスである","機体の回転角速度を測定するデバイスである","地磁気を用いて機体の向いている方向を取得するデバイスである"],"explanation":"GNSSは人工衛星の電波を受信して位置・高度を取得するデバイスである。回転角速度の測定はジャイロセンサ、方位の取得は地磁気センサの役割であり、他の選択肢は誤りである。","id":130,"note":"教則第4章 4.4 p.42","question":"GNSSデバイスの機能として、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["人工衛星の電波を受信して位置を検出する装置である","レーザー光の反射時間から高度だけを検出する装置である","3軸のジャイロセンサと3方向の加速度センサ等によって、3次元の角速度と加速度を検出する装置である"],"explanation":"IMUは3軸ジャイロと3方向加速度センサ等で3次元の角速度と加速度を検出し、メーカーによっては気圧センサを含む場合もある。衛星測位はGNSS、レーザーによる高度計測は高度センサの説明であり誤りである。","id":131,"note":"教則第4章 4.4 p.42","question":"IMU（慣性計測装置）について、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["3次元の直線運動（並進運動）だけを検出する装置である","地球の磁力を検出して方位を測定する装置である","単位時間当たりの回転角度の変化を検出し、風などで機体が傾いたときに傾きや向きの変化をフライトコントロールシステムに伝える"],"explanation":"ジャイロセンサは単位時間当たりの回転角度の変化を検出し、機体の傾きや向きの変化を伝える。並進運動の検出は加速度センサ、磁力による方位測定は地磁気センサの役割であり、他の選択肢は誤りである。","id":132,"note":"教則第4章 4.4 p.42","question":"ジャイロセンサの原理と役割として、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["気圧センサは音波の反射時間から高度を計測する","LiDARは気圧の変化を歪みゲージで読み取って高度を計測する","気圧センサは気圧の変化を歪みゲージを利用して読み取り、超音波センサは音波の反射時間から、LiDARはレーザー光の反射時間から高度を計測する"],"explanation":"高度計測は気圧センサ（歪みゲージで気圧変化を読み取る）、超音波センサ（音波の反射時間）、LiDAR（レーザー光の反射時間）による。各方式の対応を取り違えた選択肢は誤りである。","id":133,"note":"教則第4章 4.4 p.42","question":"高度の計測に用いられるセンサについて、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["3セルのバッテリーの電圧は、セル数に関わらず3.7Vのままである","3セルのバッテリーの電圧は、3.7V÷3で約1.23Vとなる","3セルのバッテリーの電圧は、3.7V×3で11.1Vとなる"],"explanation":"電圧はセル当たりの電圧（リチウムポリマーなら3.7V）×セル数で決まるため、3セルでは11.1Vとなる。セル数で変わらない、割り算をするという計算は誤りである。","id":134,"note":"教則第4章 4.4 p.43","question":"リチウムポリマーバッテリーの電圧について、正しいものはどれか。セル当たりの電圧を3.7Vとする。"},
+{"answer":1,"category":"システム","choices":["容量（Ah）は電圧（V）×抵抗（Ω）で求められる","容量（Ah）は電流（A）×時間（h）で求められ、満充電から終止電圧になるまでの間に利用できる電気量を表す","容量は電流の大きさや温度によって変化することはない"],"explanation":"容量は電流×時間で求められ、満充電から決められた最低電圧（終止電圧）までの利用可能な電気量である。放電電流の大きさや温度によって利用可能な容量は変化するため、変化しないという記述は誤りであり、電圧×抵抗は容量の式ではない。","id":135,"note":"教則第4章 4.4 p.43","question":"バッテリーの容量の求め方として、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["電圧が低下しても、出力一定なら電流は減少する","出力は電圧とは無関係に電流だけで決まる","出力を一定に維持しようとする場合、電池残量が少なくなり放電時電圧が低下すると、必要となる電流は増大する"],"explanation":"出力（W）は放電時電圧（V）×電流（A）であるため、出力一定で電圧が低下すれば電流は増大する。電流が減少するという記述は逆であり、出力が電圧と無関係という記述も誤りである。","id":136,"note":"教則第4章 4.4 p.43","question":"バッテリーの出力と電流の関係として、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["ブラシの定期交換が必要で、寿命が短い","モーター内部の清掃やブラシの交換が不要でメンテナンスが容易であり、静音で長寿命である","ブラシモーターよりも騒音が大きく、メンテナンスの手間がかかる"],"explanation":"ブラシレスモーターはブラシ交換等が不要でメンテナンスが容易、静音、長寿命が特徴である。ブラシ交換が必要、騒音が大きいという記述はブラシレスの特徴とは逆であり誤りである。","id":137,"note":"教則第4章 4.4 p.43","question":"ブラシレスモーターの特徴として、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["モーターの回転数を制御し、ローターの回転数を増減させることで揚力や推力を変化させる","バッテリーの充電率を表示する装置である","送信機からの電波を受信する受信機である"],"explanation":"モーターの回転数はESCにより制御され、ローター回転数の増減で揚力や推力が変化する。充電率表示や電波受信はESCの役割ではない。","id":138,"note":"教則第4章 4.4 p.43","question":"ESC（エレクトロニックスピードコントローラー）の役割として、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["指令はモーターからメインコントローラーへ送られ、機体を操縦する","受信機は介さず、送信機が直接モーターを駆動する","送信機からの指令を受信機が受け取り、メインコントローラーからモーター又はサーボを駆動させて機体を操縦する"],"explanation":"指令の流れは送信機→受信機→メインコントローラー→モーター又はサーボである。流れの向きを逆にした記述や、受信機を介さないという記述は誤りである。","id":139,"note":"教則第4章 4.4 p.44","question":"送信機から無人航空機への指令の流れとして、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["右側スティックの上下操作がスロットルである","右側スティックの左右操作がスロットルである","左側スティックの上下操作がスロットル（ローター推力の増減）である"],"explanation":"回転翼航空機のスロットルはモード1では右側スティックの上下、モード2では左側スティックの上下操作である。したがってモード2で右側とする記述はモード1の割り当てであり、左右操作はエルロンにあたるため誤りである。","id":140,"note":"教則第4章 4.4 p.44","question":"回転翼航空機の送信機操作で、モード2におけるスロットルの割り当てとして、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["エルロンは左側スティックの左右操作、ラダーは右側スティックの左右操作である","エルロンは右側スティックの左右操作、ラダーは左側スティックの左右操作である","エルロンもラダーも右側スティックの上下操作である"],"explanation":"エルロン（ロール方向）はモード1／2とも右側スティックの左右、ラダー（ヨー方向）は左側スティックの左右操作である。左右の割り当てを逆にした記述や上下操作とする記述は誤りである。","id":141,"note":"教則第4章 4.4 p.44","question":"送信機のエルロンとラダーの割り当て（モード1／モード2共通）として、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["電動機は飛行時間が長く、エンジン機は騒音が小さい","電動機は振動・騒音が少なく軽量化できるが飛行時間が短く、エンジン機は飛行時間が長く長距離飛行が可能だが騒音が大きい","電動機もエンジン機も飛行時間と騒音に違いはない"],"explanation":"電動のメリットは振動・騒音の少なさによる軽量化、デメリットは飛行時間の短さである。エンジン機は飛行時間が長く長距離飛行が可能だが騒音が大きい。他の選択肢は特徴の対応が逆、または違いがないとしており誤りである。","id":142,"note":"教則第4章 4.4 p.45","question":"電動機とエンジン機の動力源としての比較について、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["エネルギー密度が低く、メモリ効果が大きい","電解質は不燃性であり、自己放電が大きい","エネルギー密度が高い、電圧が高い、自己放電が少ない、メモリ効果が小さい、電解質が可燃物である"],"explanation":"リチウムポリマーバッテリーはゲル状のポリマー電解質を採用し、エネルギー密度が高い、電圧が高い、自己放電が少ない、メモリ効果が小さい、電解質が可燃物である等の特徴を持つ。他の選択肢は各特徴を逆に述べており誤りである。","id":143,"note":"教則第4章 4.4 p.45","question":"リチウムポリマーバッテリーの特徴として、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["バッテリーから大きな電流が流れたことで一時的な電圧低下が生じたことによるものである","急上昇によってバッテリーの容量そのものが永久に減少したためである","充電率の表示は電流とは無関係であり、故障の兆候である"],"explanation":"満充電のバッテリーで急上昇させると大きな電流が流れて一時的な電圧低下が生じ、残量が減ったように見えることがある。容量が永久に減ったわけではなく、電流と無関係な故障でもない。","id":144,"note":"教則第4章 4.4 p.45","question":"満充電のリチウムポリマーバッテリーで急上昇させた直後に残量が減ったように見える現象について、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["セル間のバランスが崩れたまま充電しても、劣化への影響はない","バランスコネクタは充電時には接続しない方がよい","セル間の充電量のバランスを補正しながら充電することが重要で、バランスコネクタ付きのタイプは充電時にそのコネクタを充電器へ接続する"],"explanation":"セル間のバランスが著しく崩れたまま充電すると電圧差が生じ、セルによって過放電となる現象が起こって急速に劣化が進む。そのためバランスコネクタは充電時に充電器へ接続することが重要であり、他の選択肢は誤りである。","id":145,"note":"教則第4章 4.4 p.45","question":"複数のセルで構成されたリチウムポリマーバッテリーの充電について、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["エンジンの種類により潤滑方式、燃焼サイクル、着火温度等が異なり、各エンジンでメーカーが指定する燃料を適切に扱い、混合燃料は指定された混合比で使用する","どのエンジンでも同じ燃料を同じ混合比で使用してよい","混合燃料の混合比は任意に変更してよい"],"explanation":"エンジンにはガソリン、ディーゼル、ジェット、グローなどの種類があり、指定燃料の使用と、混合燃料では指定された混合比での使用が必要である。燃料や混合比を任意としてよいという記述は誤りである。","id":146,"note":"教則第4章 4.4 p.45-46","question":"エンジン機の燃料の取り扱いとして、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["物件の揺れや、投下前後の重心の変化に注意しなければならない","吊り下げ中は重心が変化しないため、注意は不要である","物件が揺れても飛行への影響はない"],"explanation":"ウインチ機構で吊り下げる場合は物件の揺れ、投下前後の重心の変化に注意しなければならない。物件投下装置は意図せず落下しない構造だが、搭載方法や投下手順が定められており、特性と機能の熟知が必要である。","id":147,"note":"教則第4章 4.4 p.46","question":"物件投下用のウインチ機構で物件を吊り下げる場合の注意点として、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["電波は周波数が高いほど障害物を回り込みやすい","電波は周波数が低い（波長が長い）ほど、より障害物を回り込むことができる","回折は周波数とは無関係に、すべての電波で同じように起こる"],"explanation":"回折は周波数が低い（波長が長い）ほど障害物を回り込みやすい性質である。周波数が高いほど回り込む、周波数と無関係という記述は誤りである。なお2.4GHzの電波は回折しにくく直進性が高い。","id":148,"note":"教則第4章 4.5 p.47","question":"電波の回折について、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["進行距離が2倍になると電力密度は1/2になる","電波の電力密度は進行距離の2乗に反比例して減少し、進行距離が2倍になると電力密度は1/4になる","電波は水中でもほとんど減衰せず伝わる"],"explanation":"電波の電力密度は距離の2乗に反比例し、距離2倍で1/4になる。また電波は水中では吸収されて大きく減衰されるため、1/2になる、水中で減衰しないという記述は誤りである。","id":149,"note":"教則第4章 4.5 p.47","question":"電波の減衰について、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["送信アンテナから放射された電波が山や建物などによる反射、屈折等により複数の経路を通って伝搬される現象である","電波が単一の経路だけを通ってまっすぐ届く現象である","バッテリーの電圧が低下して出力が弱まる現象である"],"explanation":"マルチパスは反射・屈折等により電波が複数の経路を通って伝搬される現象で、到達の遅れから一時的に操縦不能になる要因の一つとなる。単一経路の伝搬やバッテリーの現象ではない。","id":150,"note":"教則第4章 4.5 p.47","question":"マルチパスについて、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["電波が全く届かない領域のことである","無線通信などで、電力損失をすることなく電波が到達するために必要とする領域のことである","アンテナの周囲で電波が最も強くなる一点のことである"],"explanation":"フレネルゾーンは電力損失なく電波が到達するために必要とする領域で、送受信アンテナ間の最短距離を中心とした楕円体の空間である。「見通しが良い」とはこのゾーンが確保されている状態を意味し、他の選択肢は誤りである。","id":151,"note":"教則第4章 4.5 p.47","question":"フレネルゾーンについて、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["障害物があっても通信距離や品質に影響はない","障害物がある方が電波が反射して通信距離が延びる","受信電界強度が確保されず通信エラーが起こり、障害物がない状態に比べて通信距離が短くなる"],"explanation":"フレネルゾーン内に壁や建物などの障害物があると、受信電界強度が確保されず通信エラーが起こり通信距離が短くなる。影響がない、距離が延びるという記述は誤りである。地面も障害物となるためアンテナの高さの確保も必要である。","id":152,"note":"教則第4章 4.5 p.47","question":"フレネルゾーン内に障害物がある場合の影響として、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["169MHz帯は画像伝送の主回線として使用される","無人航空機で使用される周波数帯は2.4GHz帯のみである","主な周波数帯は2.4GHz帯、5.7GHz帯、920MHz帯、73MHz帯、169MHz帯であり、169MHz帯は主に無人移動体画像伝送システムの無線局のバックアップ回線として使用される"],"explanation":"主な周波数帯は2.4GHz、5.7GHz、920MHz、73MHz、169MHzの各帯で、169MHz帯は主に2.4GHz帯及び5.7GHz帯の画像伝送システムのバックアップ回線として使われる。主回線とする記述や2.4GHzのみとする記述は誤りである。","id":153,"note":"教則第4章 4.5 p.47","question":"無人航空機の運航で使用される電波の周波数帯について、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["一度行えば、飛行場所が変わってもやり直す必要は一切ない","飛行前にその場所の地磁気を検出して方位を取得し、GNSS機能やメインコントローラーに認識させることであり、正しく行われていないと機体が意図しない方向へ飛行する可能性がある","磁気キャリブレーションが不正確でも、飛行方向への影響はない"],"explanation":"磁気キャリブレーションは飛行場所の地磁気を検出して方位を取得させるもので、場所により地磁気の方向は異なるため重要である。正しく行われていないと意図しない方向へ飛行する可能性があり、他の選択肢は誤りである。","id":154,"note":"教則第4章 4.5 p.49","question":"無人航空機の磁気キャリブレーションについて、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["最低4個以上の人工衛星からの信号を同時に受信することで位置を計算でき、安定飛行のためにはより多くの衛星から信号を受信することが望ましい","人工衛星1個からの信号だけで位置を特定できる","受信する衛星の数は、飛行の安定性とは無関係である"],"explanation":"GNSSは最低4基以上の衛星からの距離を同時に知ることで位置を特定し、安定飛行にはより多くの衛星からの受信が望ましい。1個で特定できる、数と安定性は無関係という記述は誤りである。","id":155,"note":"教則第4章 4.5 p.49-50","question":"GNSSによる位置の特定について、正しいものはどれか。"},
+{"answer":2,"category":"システム","choices":["GPSの単独測位で数cmレベルの精度が得られる","RTKを用いても単独測位より精度は低くなる","GPSの単独測位の精度は数十m程度であり、RTKやDGPSなどの測位方式では数cm～数mレベルの高い精度の測位が可能である"],"explanation":"受信機1台の単独測位は数十mの精度であり、固定局と移動局を使うRTKやDGPSでは数cm～数mレベルの測位が可能である。単独測位で数cm、RTKで精度が下がるという記述は誤りである。","id":156,"note":"教則第4章 4.5 p.50","question":"GNSSの測位精度について、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["あらかじめ地図上で設定したWay PointはGNSSの測位精度の影響を受けるため、精度が悪化した場合は実際の飛行経路の誤差が大きくなる","測位精度が悪化しても、飛行経路の誤差は変わらない","自動操縦では手動操作よりも低い測位精度で十分である"],"explanation":"自動操縦では手動操作より高精度な測位が必要で、Way Pointは測位精度の影響を受け、精度悪化で経路誤差が大きくなる。誤差が変わらない、より低い精度で十分という記述は誤りである。","id":157,"note":"教則第4章 4.5 p.50","question":"GNSSを使用した自動操縦の飛行における注意事項として、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["整備点検は飛行前後の確認だけで十分である","飛行前後だけではなく、無人航空機ごとに定められた一定の期間や一定の総飛行時間ごとに整備点検を行う必要がある","整備のタイミングはメーカーの設定によらず、運航者の感覚で決めてよい"],"explanation":"運航者は飛行前後に加え、一定期間や一定の総飛行時間ごとに整備点検を行う必要があり、各メーカーが設定する整備内容を熟知し必要なタイミングで修理等を行う。前後のみで十分、感覚で決めてよいという記述は誤りである。","id":158,"note":"教則第4章 4.6 p.50","question":"運航者が実施すべき整備・点検について、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["可燃性の袋に入れ、突起物と一緒に保管してよい","万が一発火しても安全を保てる不燃性のケースに入れ、突起物が当たってバッテリーを傷つけない状態で保管する","機体コネクタとバッテリーを接続したまま保管するのがよい"],"explanation":"保管は不燃性ケースに入れ突起物で傷つけない状態で行う。また短絡防止のため細心の注意を払い、機体コネクタとバッテリーを接続したままにしない。接続したまま保管する、可燃性の袋でよいという記述は誤りである。","id":159,"note":"教則第4章 4.6 p.50-51","question":"リチウムポリマーバッテリーの保管方法として、正しいものはどれか。"},
+{"answer":1,"category":"システム","choices":["35℃を超える高温環境で保管しても問題ない","落下などの衝撃を与えず、水に濡らさず、高温（35℃超）になる環境で保管しない","水に濡れても保管への影響はない"],"explanation":"保管時は衝撃を与えない、水に濡らさない、高温（35℃超）環境で保管しないことが留意点である。高温や水濡れを問題ないとする記述は誤りである。","id":160,"note":"教則第4章 4.6 p.51","question":"リチウムポリマーバッテリーの保管環境として、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["無人航空機の運航で生じる廃棄物は各地方自治体のルールに従って廃棄し、事業で用いたバッテリーは法律に則り産業廃棄物として廃棄する","事業で用いたバッテリーも、一般ごみとしてそのまま捨ててよい","廃棄のルールは自治体ごとに異ならないため確認は不要である"],"explanation":"廃棄物は各地方自治体のルールに従い、事業で用いたリチウムポリマーバッテリーは産業廃棄物として廃棄する。一般ごみでよい、ルール確認は不要という記述は誤りである。","id":161,"note":"教則第4章 4.6 p.51","question":"リチウムポリマーバッテリーの廃棄方法として、正しいものはどれか。"},
+{"answer":0,"category":"システム","choices":["運航者のエンジン整備に関する知識及び技能が不足している場合は、専門の整備業者に依頼する","知識や技能が不足していても、必ず運航者自身が整備しなければならない","エンジン機は定期的な整備項目が定められていない"],"explanation":"エンジン機も一定期間又は一定の総飛行時間ごとにメーカーの定めた整備項目を手順に従って実施し、知識・技能が不足する場合は専門の整備業者に依頼する。必ず自身で行う、整備項目がないという記述は誤りである。","id":162,"note":"教則第4章 4.6 p.51","question":"エンジン機の整備・点検について、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["誰が意図する飛行の操縦者なのかを明確にしておくこと","技能証明の等級が最も高い者が自動的に操縦者になること","離陸した後に操縦者を交代しながら決めること"],"explanation":"保有者が複数いる場合は、誰が意図する飛行の操縦者なのかを飛行前に明確にしておく必要がある。等級の高さで自動的に決まるものではなく、飛行後の交代で決めるものでもない。","id":163,"note":"教則第2章 2.1 p.2","question":"技能証明の保有者が複数いる運航で、飛行前に明確にしておくべきことはどれか。"},
+{"answer":1,"category":"運航体制","choices":["補助者の役割は飛行中に必要に応じて伝えればよいこと","補助者の役割を必ず確認し、操縦者との連絡手段を確保するなど安全確認ができる体制にすること","連絡手段は持たず、合図だけで意思疎通すること"],"explanation":"補助者を配置する場合は役割を必ず確認し、操縦者との連絡手段の確保など安全確認を行うことができる体制としておく。役割確認や連絡手段を飛行中に後回しにしてはならない。","id":164,"note":"教則第2章 2.1 p.2","question":"補助者を配置する場合に、飛行前に行うべき体制づくりとして正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["レクリエーション目的であれば、安全に関する情報収集は不要であること","準備不足が事故の原因になることはないので、点検だけ行えばよいこと","レクリエーション目的でも、飛行のルールに関する情報、リソース、ツールを入手すること"],"explanation":"無人航空機の事故は飛行前の準備不足が直接的又は間接的な原因となることが多い。レクリエーション目的でも業務でも、安全に飛行するためのルールに関する情報、リソース、ツールを入手する。業務だけに限る考え方や準備を軽視する考え方は誤りである。","id":165,"note":"教則第2章 2.1 p.2","question":"飛行前の準備に関する操縦者の心得として、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["航空機の航行の安全を確保するため、無人航空機側が回避する行動をとること","無人航空機側が進路を維持し、航空機側に回避を求めること","高度が高い方に優先権があるため、そのまま飛行を続けること"],"explanation":"空域は航空機も利用しており、進路が交差し又は接近する場合には、航空機の航行の安全を確保するため無人航空機側が回避する行動をとる。無人航空機が進路を維持して航空機に回避を求めるのは誤りである。","id":166,"note":"教則第2章 2.1 p.2","question":"航空機と無人航空機の進路が交差し、又は接近する場合の対応として正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["騒音は飛行場所のルールに含まれないため考慮しなくてよいこと","騒音の発生に注意すること","騒音対策として夜間に飛行することが推奨されること"],"explanation":"ルール・マナーの遵守として、飛行に際しては騒音の発生に注意をすることとされている。騒音を考慮しなくてよいとする考え方や、夜間飛行を推奨する記述は教則にない。","id":167,"note":"教則第2章 2.1 p.2","question":"飛行に際して注意すべき事項として、教則が挙げているものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["危険な状況を乗り切る経験を積むことが最も重要であること","一度立てた計画は、天候が悪化しても中止しないこと","計画の中止や帰還させる勇気を持ち、危険を事前に回避することの方が重要であること"],"explanation":"危険な状況を乗り切ることよりも、危険を事前に回避することの方が重要であり、計画の中止や帰還させる勇気を持つことが求められる。計画を中止しない姿勢はこれに反する。","id":168,"note":"教則第2章 2.1 p.2","question":"「無理をしない」という心得の内容として、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["操縦者は飛行を開始してから終了するまで全てに責任を問われ、飛行全体にわたって安全確保の対策を実施する責任を負うこと","操縦者の責任は離陸から着陸までの操縦操作の間だけに限られること","安全確保の対策の責任は、機体の所有者だけが負うこと"],"explanation":"操縦者は飛行を開始してから終了するまで全てに責任を問われ、最も基本的な責任は飛行を安全に成し遂げることにある。責任が操縦操作の間だけに限られたり、所有者だけが負ったりするものではない。","id":169,"note":"教則第2章 2.1 p.3","question":"社会に対する操縦者の責任について、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["第三者が近付いてきても、計画した経路をそのまま飛行し続けること","第三者が容易に近付くことのないような飛行経路を選択するなど、常に第三者及び関係者の安全を意識すること","関係者が危険を感じる操縦でも、法令に触れなければ問題ないこと"],"explanation":"第三者や関係者が危険を感じるような操縦をせず、第三者が容易に近付くことのないような飛行経路を選択するなど、常に安全を意識する。計画経路を優先して接近を許したり、危険を感じる操縦を容認したりするのは誤りである。","id":170,"note":"教則第2章 2.1 p.3","question":"第三者及び関係者に対する操縦者の配慮として、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["死傷者が発生しても、無人航空機の事故では刑事責任を負うことはないこと","刑事責任は法人の運航者にだけ問われ、操縦者個人には問われないこと","衝突や墜落により死傷者が発生した場合、事故の内容により業務上過失致死傷などの刑事責任を負う場合があること"],"explanation":"衝突や墜落により死傷者が発生した場合、事故の内容により業務上過失致死傷などの刑事責任（懲役、罰金等）を負う場合がある。刑事責任が否定されたり法人だけに問われたりするものではない。","id":171,"note":"教則第2章 2.1 p.3","question":"事故を起こした場合の刑事責任について、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["操縦者は、被害者に対して民法に基づく損害賠償責任を負う場合があること","損害賠償は保険会社だけが負い、操縦者には一切生じないこと","民事責任は物件の損害に限られ、人の被害には生じないこと"],"explanation":"民事責任として、操縦者は被害者に対して民法に基づく損害賠償責任を負う場合がある。操縦者に生じないとする考え方や、物件損害に限る考え方は教則の記述と異なる。","id":172,"note":"教則第2章 2.1 p.3","question":"事故を起こした場合の民事責任について、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["停止の期間は一律に2年であること","停止の期間は1年、6月、3月のいずれかであること","技能証明の効力停止という処分は存在しないこと"],"explanation":"行政処分等の一つである技能証明の効力の停止の期間は、1年、6月、3月のいずれかとされている。一律2年ではなく、停止処分自体は存在する。","id":173,"note":"教則第2章 2.1 p.3","question":"技能証明の効力の停止処分について、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["飛行禁止区域への立入りの強制","機体の没収と売却","技能証明の効力の取消、文書警告、口頭注意など"],"explanation":"行政処分等には技能証明の効力の取消、効力の停止、文書警告、口頭注意が挙げられている。立入り強制や機体の没収・売却は教則に挙げられていない。","id":174,"note":"教則第2章 2.1 p.3","question":"航空法への違反等があった場合の行政処分等に含まれるものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["近所を飛行するときや飛行経験のある場所を飛行する場合でも、必ず計画を立てること","飛行経験のある場所であれば、計画を立てる必要はないこと","計画は業務飛行の場合にだけ立てること"],"explanation":"飛行計画は、近所や経験のある場所であっても必ず立てる。経験があることを理由に省略したり、業務飛行に限定したりするものではない。","id":175,"note":"教則第2章 2.2 p.3","question":"飛行計画の作成について、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["機体の性能だけを考慮すればよく、操縦者の経験は考慮しないこと","無人航空機の性能、操縦者や補助者の経験や能力などを考慮して無理のない計画を立てること","補助者の能力は計画に影響しないため考慮しないこと"],"explanation":"飛行計画は、機体の性能だけでなく操縦者や補助者の経験や能力などを考慮して無理のないものとする。性能だけ、あるいは経験を除いて考えるのは不十分である。","id":176,"note":"教則第2章 2.2 p.3","question":"飛行計画を立てる際に考慮すべきこととして、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["事故が起きた場合の報道機関への説明文の作成","機体が回収できない場合の代替機の手配","緊急着陸地点や安全にホバリング・旋回ができる場所の設定など"],"explanation":"何かあった場合の対策として、緊急着陸地点や安全にホバリング・旋回ができる場所の設定等を考えておく。報道対応や代替機の手配は教則がここで挙げる対策ではない。","id":177,"note":"教則第2章 2.2 p.4","question":"飛行計画で「何かあった場合の対策」として考えておくべきことはどれか。"},
+{"answer":0,"category":"運航体制","choices":["計画はドローン情報基盤システム（飛行計画通報機能）に事前に通報するが、あらかじめ通報することが困難な場合には事後に通報してもよいこと","通報は口頭で関係者に伝えればよく、システムへの入力は不要であること","事前に通報できなかった場合は、通報を省略してよいこと"],"explanation":"飛行計画はドローン情報基盤システム（飛行計画通報機能）に事前に通報するのが原則で、あらかじめ通報することが困難な場合に限り事後の通報が認められる。省略が認められるわけではない。","id":178,"note":"教則第2章 2.2 p.4","question":"飛行計画の通報について、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["周辺の飲食店や駐車場の営業時間","日出や日没の時刻等","飛行場所までの公共交通機関の運賃"],"explanation":"調査項目には日出や日没の時刻等、標高、障害物の位置、離着陸場所の状況、歩行者や自動車・有人航空機の状況等が挙げられている。飲食店の営業時間や運賃は調査項目ではない。","id":179,"note":"教則第2章 2.2 p.4","question":"飛行予定地域や周辺施設の調査項目として、教則が挙げているものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["周辺住民の年齢構成や世帯数","飛行場所の地価や固定資産税の額","地上の歩行者や自動車の通行、有人航空機の飛行などの状況"],"explanation":"調査では標高や障害物、離着陸場所の状況のほか、地上の歩行者や自動車の通行、有人航空機の飛行などの状況を確認する。住民の年齢構成や地価は教則の調査項目に含まれない。","id":180,"note":"教則第2章 2.2 p.4","question":"飛行予定地域の調査で、地上や空の状況として確認すべきものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["飛行前には必ず機体の点検を行い、気になるところがあれば必ず整備をしてから飛行を開始すること","気になるところがあっても、軽微であれば整備せずに飛行を開始してよいこと","機体の点検は飛行後に行えばよく、飛行前は不要であること"],"explanation":"飛行前には必ず機体の点検を行い、気になるところがあれば必ず整備をしてから飛行を開始する。気になる点を残したまま開始したり、点検を飛行後だけにしたりするのは誤りである。","id":181,"note":"教則第2章 2.2 p.4","question":"機体の点検に関する注意として、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["前日の予報を確認しておけば、当日の最新情報は不要であること","最新の気象情報（天気、風向、警報、注意報等）を収集すること","気象情報は離陸直後に確認すればよいこと"],"explanation":"飛行前に最新の気象情報（天気、風向、警報、注意報等）を収集する。前日の予報で代用したり、離陸後に確認したりするのでは安全確認として不十分である。","id":182,"note":"教則第2章 2.2 p.4","question":"飛行前の気象情報の収集について、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["国の法令だけを確認すればよく、地方公共団体の条例は確認しなくてよいこと","緊急用務空域の情報は飛行中に確認すればよいこと","地方公共団体の条例や規則による飛行制限、立入禁止区域、緊急用務空域や飛行自粛要請空域の情報も含めて収集すること"],"explanation":"地域によっては地方公共団体により飛行を制限する条例や規則、立入禁止区域が設けられている場合があるため、緊急用務空域や飛行自粛要請空域の情報も含め地域情報を収集する。国の法令だけでは不十分である。","id":183,"note":"教則第2章 2.2 p.4","question":"飛行予定地域の地域情報の収集について、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["携帯電話（通話可能範囲を確認しておく）等により、関係機関（空港事務所等）と常に連絡がとれる体制を確保すること","連絡体制は離着陸の時だけ確保すればよいこと","携帯電話の通話可能範囲は確認しなくてよいこと"],"explanation":"飛行の際には携帯電話等により関係機関（空港事務所等）と常に連絡がとれる体制を確保し、携帯電話は通話可能範囲を確認しておく。離着陸時だけの確保や範囲の未確認は不十分である。","id":184,"note":"教則第2章 2.2 p.4","question":"飛行の際の連絡体制の確保について、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["素肌の露出が多い涼しい服装が推奨されること","動きやすいもので、素肌（頭部を含む）の露出の少ないものを着用すること","動きにくい服装でも、見た目が整っていればよいこと"],"explanation":"服装は動きやすいもの、素肌（頭部を含む）の露出の少ないものが求められる。露出の多い服装や動きにくい服装は注意点に反する。","id":185,"note":"教則第2章 2.2 p.4","question":"飛行の際の服装に対する注意として、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["周囲に溶け込むような目立たない服装にすること","関係者かどうかが分からない服装にすること","無人航空機の飛行を行う関係者であることが容易にわかるような服装にすること"],"explanation":"服装は、無人航空機の飛行を行う関係者であることが容易にわかるようなものとされている。目立たない服装や関係者と分からない服装はこれに反する。","id":186,"note":"教則第2章 2.2 p.4","question":"服装に関する注意として、教則が挙げているものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["必要に応じてヘルメットや保護メガネなどの保護具を準備すること","保護具はどのような飛行でも必ずしも準備してはならないこと","ヘルメットは離着陸場所の管理者だけが準備すること"],"explanation":"必要に応じてヘルメットや保護メガネなどの保護具を準備する。保護具の準備を否定する考え方や、管理者だけの役割とする考え方は教則にない。","id":187,"note":"教則第2章 2.2 p.4","question":"保護具に関する注意として、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["体調が悪くても注意力や判断力に影響はないこと","体調が悪い場合は注意力が散漫になり判断力が低下するなど事故の原因となるため、体調管理に努めること","体調管理は補助者には求められず、機体の管理者だけが行うこと"],"explanation":"体調が悪い場合は注意力が散漫になり判断力が低下するなど事故の原因となるため、体調管理に努める必要がある。影響がないとする考え方は誤りである。","id":188,"note":"教則第2章 2.2 p.4","question":"体調管理について、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["睡眠不足でも、飛行直前に仮眠を取れば疲労の蓄積は問題にならないこと","疲労が蓄積していても、短時間の飛行であれば操縦してよいこと","前日に十分な睡眠を取り、睡眠不足や疲労が蓄積した状態で操縦しないこと"],"explanation":"前日に十分な睡眠を取り、睡眠不足や疲労が蓄積した状態で操縦しないなど体調管理に努める。蓄積した疲労を抱えた操縦は、飛行時間の長短にかかわらず避けるべきである。","id":189,"note":"教則第2章 2.2 p.5","question":"睡眠と疲労に関する体調管理として、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["許可書又は承認書の原本又は写し、技能証明書（技能証明を受けている場合に限る）、飛行日誌","機体の購入時の領収書と保証書","操縦者の運転免許証と健康保険証"],"explanation":"特定飛行を行う際には、許可書又は承認書の原本又は写し、技能証明書（技能証明を受けている場合に限る）、飛行日誌を携行する。領収書や運転免許証などは教則が挙げる携行物ではない。","id":190,"note":"教則第2章 2.2 p.5","question":"特定飛行を行う際に携行（携帯）すべきものとして、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["許可を受けた事実を証明するものは何も用意しなくてよいこと","許可等の年月及び番号を回答できるようにしておくこと","許可書が交付されるまで特定飛行は一切できないため、年月と番号は不要であること"],"explanation":"口頭により許可等を受けた場合は、許可等の年月及び番号を回答できるようにしておく。何も用意しないのは不適切であり、年月・番号を答えられることが求められる。","id":191,"note":"教則第2章 2.2 p.5","question":"口頭により許可等を受け、まだ許可書又は承認書の交付を受けていない場合の対応として、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["計画した飛行を終えるまでは、帰還や緊急着陸をしないこと","天候の変化は飛行を終えてから確認すること","飛行途中でもただちに帰還させるか、又は緊急着陸するなど、安全を第一に判断すること"],"explanation":"飛行中は気象の変化に注意し、天候が悪化しそうになれば、飛行途中でもただちに帰還させるか緊急着陸するなど安全を第一に判断する。計画完了を優先するのは誤りである。","id":192,"note":"教則第2章 2.2 p.5","question":"飛行中に天候が悪化しそうになった場合の判断として、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["衝突防止装置を過信せず鳥等にも注意し、周囲の監視が最大の安全対策であること","衝突防止装置を搭載していれば、周囲の監視は不要であること","監視は離陸直後だけ行えば十分であること"],"explanation":"衝突防止装置を搭載する機体もあるが過信せず、鳥等にも注意を要し、飛行に際しては周囲の監視が最大の安全対策である。装置を理由に監視を省くのは誤りである。","id":193,"note":"教則第2章 2.2 p.5","question":"飛行中の監視について、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["飛行後は機体をそのまま放置し、次回の飛行前にまとめて点検すること","飛行が終わった後には、機体に不具合がないか等を点検し、使用後の手入れをして次回の飛行に備えること","飛行後の点検は、不具合があった飛行のときだけ行うこと"],"explanation":"飛行が終わった後には機体に不具合がないか等を点検し、使用後の手入れをして次回の飛行に備える。不具合の有無にかかわらず行うもので、次回まで放置するものではない。","id":194,"note":"教則第2章 2.2 p.5","question":"飛行後の注意として、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["バッテリーは充電したままどのような場所に置いてもよいこと","機体は次回の飛行場所に置いたままにしてよいこと","機体やバッテリー等を安全な状態で、適切な場所に保管すること"],"explanation":"飛行の終了後には、機体やバッテリー等を安全な状態で適切な場所に保管する。充電状態や場所を問わない保管や、飛行場所への放置は適切ではない。","id":195,"note":"教則第2章 2.2 p.6","question":"飛行終了後の保管について、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["飛行記録、日常点検記録、点検整備記録を遅滞なく飛行日誌（紙又は電子データ）に記載すること","飛行日誌への記載は月末にまとめて行えばよいこと","飛行日誌は紙でなければならず、電子データは認められないこと"],"explanation":"特定飛行を行った場合には、飛行記録、日常点検記録、点検整備記録を遅滞なく飛行日誌に記載する。飛行日誌は紙又は電子データでよく、月末のまとめ記載では遅滞ない記載にならない。","id":196,"note":"教則第2章 2.2 p.6","question":"特定飛行を行った場合の飛行日誌の記載について、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["特定飛行でなければ飛行日誌に記載してはならないこと","特定飛行に該当しない飛行の場合でも飛行日誌に記載することが望ましく、リスクに対する対応が不十分と感じた場合は今後の飛行に備えた記録も行うことが望ましいこと","リスク対応が不十分と感じても、記録に残す必要はないこと"],"explanation":"特定飛行に該当しない飛行でも飛行日誌に記載することが望ましく、リスクに対する対応が不十分と感じた場合は今後の飛行に備えた記録も行うことが望ましい。記載を禁止したり記録を不要としたりする考え方は誤りである。","id":197,"note":"教則第2章 2.2 p.6","question":"飛行日誌への記載に関する望ましい対応として、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["まず機体の損傷程度を確認し、人の確認はその後に行うこと","まず事故の責任の所在を関係者と話し合うこと","慌てず落ち着いて、ケガの有無やケガの程度など、人の安全確認を第一に行うこと"],"explanation":"事故を起こしたら、慌てず落ち着いて、ケガの有無や程度など人の安全確認を第一に行う。機体の確認や責任の話し合いを人の安全確認より優先するのは誤りである。","id":198,"note":"教則第2章 2.3 p.6","question":"事故を起こした場合の最初の対応として、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["機体が通電している場合は電源を切るなど速やかに措置を講じ、プロペラがまだ回転している場合は不用意に機体に接近しないこと","プロペラが回転していても、すぐに手で止めに行くこと","バッテリーの発火のおそれがあっても、電源は入れたままにすること"],"explanation":"墜落した機体は、交通への支障やバッテリーの発火等により周囲に危険を及ぼすことがないよう、通電している場合は電源を切るなど速やかに措置を講ずる。プロペラが回転している場合は不用意に接近せず十分注意する。","id":199,"note":"教則第2章 2.3 p.6","question":"機体が墜落した場合の措置として、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["再発防止のためではなく、記録は速やかに削除すること","事故の原因究明、再発防止のために飛行ログ等の記録を残すこと","飛行ログは事故とは無関係なので保存しなくてよいこと"],"explanation":"事故の原因究明、再発防止のために飛行ログ等の記録を残す。記録を削除したり保存を不要としたりするのは、これらの目的に反する。","id":200,"note":"教則第2章 2.3 p.6","question":"事故後の記録に関する対応として、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["無人航空機にも強制保険があり、加入しなければ飛行できないこと","保険は機体に対するものしか存在しないこと","自動車の自賠責のような強制保険はなく、すべて任意保険であるが、万一の場合の金銭的負担が大きいので加入しておくとよいこと"],"explanation":"無人航空機の保険には強制保険はなくすべて任意保険であるが、金銭的負担が大きいため加入しておくとよいとされる。保険には機体に対する保険や賠償責任保険などいろいろな種類や組合せがある。","id":201,"note":"教則第2章 2.3 p.6","question":"無人航空機の保険について、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["必ず機体を飛行させる前に都度行うべき最終点検で、バッテリーのチェックや機体の異常チェックなどにより正常に飛行できることを最終確認すること","飛行前の準備と同時に行う概略確認であり、都度行う必要はないこと","異常が見つかった場合にだけ行う臨時の点検であること"],"explanation":"飛行前の点検は、必ず機体を飛行させる前に都度行うべき最終点検であり、バッテリーや機体の異常をチェックして正常に飛行できることを最終確認する。概略確認や臨時点検とする説明は誤りである。","id":202,"note":"教則第5章 5.1 p.52","question":"「飛行前の点検」の位置付けとして、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["飛行の結果生じた部品の摩耗を確認すること","必要な装置や設備の設置を行い、飛行に必要な許可・承認や機体登録等の有効期間が切れていないかを最終確認すること","当日の運航終了後にバッテリーを保管すること"],"explanation":"飛行前の準備では装置や設備の設置と、許可・承認や機体登録等の有効期間が切れていないかの最終確認を行う。部品の摩耗確認は飛行後の点検、保管の確認は運航終了後の点検に属する。","id":203,"note":"教則第5章 5.1 p.52","question":"「飛行前の準備」の段階で行う確認として、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["運航終了後に機体を保管するための点検であること","飛行前に許可・承認の有効期間を確認する点検であること","飛行中に異常事態が発生した際に確認するべき点検で、危機回避行動を行い、安全に着陸するための確認項目を確認すること"],"explanation":"異常事態発生時の点検は、飛行中に異常事態が発生した際に確認するべきもので、危機回避行動を行い安全に着陸するための確認項目を確認する。保管や有効期間の確認は別のプロセスの内容である。","id":204,"note":"教則第5章 5.1 p.53","question":"「異常事態発生時の点検」について、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["ガソリンは危険物に該当するため、乗用車等で運搬する場合には消防法で定められた22リットル以下の専用の容器で運搬しなければならないこと","ガソリンは通常のポリタンクで量の制限なく運搬できること","専用容器であれば50リットルまで運搬できること"],"explanation":"ガソリンは危険物に該当し、乗用車等で運搬する場合は消防法で定められた22リットル以下の専用の容器で運搬しなければならない。量の制限がないことや50リットルまでとする説明は誤りである。","id":205,"note":"教則第5章 5.1 p.54","question":"ガソリンエンジンで駆動する機体の燃料の運搬について、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["エンジン駆動の機体は振動が小さいため、ネジ類の点検は不要であること","エンジン駆動の場合には機体の振動が大きいため、ネジ類の緩みなどを特に注意して点検する必要があること","ネジ類の緩みは飛行中に自然に締まるため確認しなくてよいこと"],"explanation":"エンジン駆動の場合には機体の振動が大きいため、ネジ類の緩みなどを特に注意して点検する必要がある。振動が小さいとする前提や点検不要とする考え方は誤りである。","id":206,"note":"教則第5章 5.1 p.54","question":"ガソリンエンジン駆動の機体の点検上の注意として、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["補助者を配置しない場合は、高度10mから投下してよいこと","補助者の配置の有無により投下高度の制限は変わらないこと","投下場所に補助者を配置しない場合、物件投下を行う際の高度は原則1m以内である必要があること"],"explanation":"投下場所に補助者を配置しない場合、物件投下を行う際の高度は原則1m以内である必要がある。10mからの投下や、配置の有無で制限が変わらないとする説明は誤りである。","id":207,"note":"教則第5章 5.1 p.54","question":"物件投下における注意事項として、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["当該申請に係る飛行開始予定日の10開庁日前までに申請書を所定の提出先に提出する必要があること","飛行開始予定日の前日までに申請書を提出すればよいこと","申請書の提出期限は定められていないこと"],"explanation":"カテゴリーII飛行については、飛行開始予定日の10開庁日前までに申請書を所定の提出先に提出する必要がある。前日までの提出でよいとする説明や期限がないとする説明は誤りである。","id":208,"note":"教則第5章 5.1 p.54","question":"カテゴリーII飛行の国土交通省への飛行申請について、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["機体が見つからなくても、常に保険が適用されること","機体が見つからないと保険が適用されないケースがあるため注意すること","機体保険は輸送物の損害も常に含んでいること"],"explanation":"機体保険については、機体が見つからないと保険が適用されないケースがあるため注意する。また荷物輸送では輸送物が保険対象に含まれるか確認することとされており、常に含まれるとは限らない。","id":209,"note":"教則第5章 5.1 p.55","question":"機体保険に関する注意として、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["機体自体に財産的価値はないため、盗難対策は不要であること","セキュリティは所有者だけの課題で、操縦者は取り組まなくてよいこと","無人航空機及びその遠隔操縦のための機器を適切に管理することで、盗難等を防止することが望ましいこと"],"explanation":"無人航空機は盗難のほか悪用を意図した運航の妨害やコントロールの奪取の危険があり、所有者及び操縦者はセキュリティ確保に取り組まなければならない。対策の例として、機体及び遠隔操縦のための機器を適切に管理し盗難等を防止することが望ましいとされる。","id":210,"note":"教則第5章 5.1 p.55","question":"無人航空機に係るセキュリティ確保について、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["プログラムを不正に書き換えられる等により奪取されたり意図に反して悪用されたりする可能性があり、機体認証・型式認証を受けた機体を利用することがリスクの軽減策となること","プログラムの書き換えによる悪用のおそれはないこと","認証を受けた機体にはサイバーセキュリティ対策は求められていないこと"],"explanation":"プログラムに基づき自動又は自律で飛行する機体は、不正な書き換え等により奪取や悪用をされる可能性がある。機体認証・型式認証に係る安全基準はサイバーセキュリティの観点からの適合性も求めており、認証を受けた機体の利用がリスク軽減策となる。","id":211,"note":"教則第5章 5.1 p.55","question":"自動又は自律で飛行する無人航空機のセキュリティについて、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["地面効果は対地高度10m以上で起こる現象であること","機体重量1.5kgほどの機体を例にすると、離陸直後から対地高度1m程度までの間は、吹きおろしの気流が地面付近で滞留し揚力が増す現象が起こりやすくなること","地面効果が起こると揚力が急激に失われること"],"explanation":"地面効果は、回転翼から発せられる吹きおろしの気流が地面付近で滞留し揚力が増す現象で、1.5kgほどの機体の例では離陸直後から対地高度1m程度までの間で起こりやすくなる。高度10m以上で起こる現象ではなく、揚力が失われる現象でもない。","id":212,"note":"教則第5章 5.2 p.56","question":"回転翼航空機（マルチローター）の離陸直後に起こりやすい「地面効果」について、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["ホバリングでは揚力が重力を常に大きく上回っていること","ホバリング中はセンサ類が働かないため、手動操作しかできないこと","ホバリング状態の機体は、回転翼から発せられる揚力と重力のバランスが保たれている状態を維持していること"],"explanation":"ホバリングは任意の対地高度で一定の高度と位置を継続的に維持することで、揚力と重力のバランスが保たれた状態である。揚力が重力を上回れば上昇してしまうため、その説明は誤りである。","id":213,"note":"教則第5章 5.2 p.56","question":"回転翼航空機（マルチローター）のホバリングについて、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["降下の際は水平方向の移動を合わせて操作することで墜落防止対策となること","垂直降下の速度をさらに上げることで回避できること","スロットルを急に最大にすることで回避できること"],"explanation":"垂直降下では吹きおろした空気が再び吸い込まれ空気の再循環が発生し急激に揚力を失うボルテックス・リング・ステートが発生する。降下の際に水平方向の移動を合わせて操作することが墜落防止対策となる。","id":214,"note":"教則第5章 5.2 p.56","question":"垂直降下時に発生する「ボルテックス・リング・ステート」への対策として、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["GNSSを無効にしても水平位置は自動で安定するため操作は不要であること","GNSS受信機能を無効にすると機体周辺の気流の影響で水平位置が不安定となるため、エレベーター操作及びエルロン操作により水平位置を安定させホバリング飛行を維持させること","水平位置の安定にはスロットル操作だけを用いること"],"explanation":"GNSSを使用しないホバリングでは、気流の影響で水平位置が不安定となるため、エレベーター操作及びエルロン操作により水平位置を安定させる。自動で安定するものではなく、スロットルだけでは水平位置を保てない。","id":215,"note":"教則第5章 5.2 p.57","question":"GNSSを使用しないホバリングについて、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["傾斜地でもテール部が地面に接触しないため問題ないこと","砂の上はローターの風で視界が良くなるため適していること","水平な場所を選定し、滑りやすい場所や砂又は乾燥した土の上は避けること"],"explanation":"ヘリコプターでは水平な場所を選定し、滑りやすい場所（ヨー軸を中心に回転するおそれ）や砂又は乾燥した土の上（砂埃で視界を遮るおそれ）を避ける。傾斜地ではテール部が地面に接触する恐れがある。","id":216,"note":"教則第5章 5.2 p.57","question":"回転翼航空機（ヘリコプター）の離着陸地点の選定について、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["ローター半径以下の高度では地面効果の影響が顕著となり機体が不安定になるため、離陸後は速やかに地面効果外まで機体を上昇させること","地面効果の範囲内にとどまり続けることが安定した離陸につながること","ローター回転が低い状態で無理に離陸させても機体の反応は変わらないこと"],"explanation":"ヘリコプターではローター半径以下の高度で地面効果の影響が顕著となり不安定になるため、離陸後は速やかに地面効果外まで上昇させる。またローター回転が低い状態で無理に離陸させると機体の反応が遅れることがあり危険である。","id":217,"note":"教則第5章 5.2 p.57","question":"回転翼航空機（ヘリコプター）の離陸について、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["追い風で行うのが原則で、滑走距離を短くできること","離着陸の方向は向かい風を選ぶのが原則で、横風であってもできる限り向かい風方向を選択すること","風向は離着陸に影響しないため考慮しなくてよいこと"],"explanation":"飛行機の離着陸は風向が重要で、向かい風を選ぶのが原則であり、横風でもできる限り向かい風方向を選択する。追い風で行うと失速の危険性が生じ、失速しない速度にすると滑走路を逸脱する危険が生じる。","id":218,"note":"教則第5章 5.2 p.58","question":"飛行機の離着陸の方向について、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["再現性の高い飛行は手動操縦の方が得意であること","自動操縦ではウェイポイントに高度や速度を設定できないこと","手動操縦に比較して再現性の高い飛行を行うことができるため、経過観察が必要とされる用地や離島への輸送などの飛行に利用されること"],"explanation":"自動操縦はウェイポイントに位置のほか機体の向きや高度、速度など詳細な設定が可能で、手動操縦に比較して再現性の高い飛行ができる。定められた航路を高精度に飛行するなど高い再現性を求められる操縦は手動操縦には不向きである。","id":219,"note":"教則第5章 5.2 p.59","question":"自動操縦の特徴として、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["ウェイポイント設定時、飛行経路上の障害物等の確認不足によって衝突や墜落が発生することが想定できるため、設定した飛行経路上の障害物等は事前に現地確認を行うこと","自動操縦では障害物の確認は不要であること","障害物の確認は飛行を終えた後に行えばよいこと"],"explanation":"自動操縦では、ウェイポイント設定時の飛行経路上の障害物等の確認不足によって衝突や墜落が発生することが想定できるため、障害物等は事前に現地確認を行う。飛行後の確認では防止できない。","id":220,"note":"教則第5章 5.2 p.59","question":"自動操縦におけるヒューマンエラーの傾向として、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["機体との距離が離れるほど障害物との距離は正確に把握できること","操縦者の視線と回転翼航空機の正面方向が異なる場合に意図しない方向に飛行してしまう場合が発生しやすく、機体との距離が離れると障害物との距離差が掴みにくくなること","機体の正面方向と視線が異なっても操作ミスは起こらないこと"],"explanation":"手動操縦では、操縦者の視線と機体の正面方向が異なる場合に意図しない方向へ飛行しやすく、距離が離れると機体付近の障害物との距離差が掴みにくくなり接触しやすい状況となる。","id":221,"note":"教則第5章 5.2 p.60","question":"手動操縦におけるヒューマンエラーの傾向として、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["切り替え直後は確認を行わず、直ちに高速で飛行を続けること","機体の方向の確認は不要であること","ホバリングして機体の安定性や周囲の安全の確認などが必要となること"],"explanation":"手動操縦に切り替えた後は、急な飛行速度の低下や失速に備えた操作準備、障害物への接近を避けるための機体方向の確認、ホバリングしての機体の安定性や周囲の安全の確認などが必要となる。","id":222,"note":"教則第5章 5.2 p.60","question":"自動操縦から手動操縦に切り替えた後の対応として、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["離陸地点などに戻すことを前提とせず、速やかに近くの安全な無人地帯へ不時着させること","どのような場合でも離陸地点へ戻すことを最優先にすること","不時着は有人地帯であっても離陸地点より近ければ選ぶこと"],"explanation":"緊急時には、離陸地点などに戻すことを前提とせず、速やかに近くの安全な無人地帯へ不時着させる。離陸地点への帰還を最優先にしたり、有人地帯へ不時着させたりするのは誤りである。","id":223,"note":"教則第5章 5.2 p.60","question":"緊急時の対応の基本として、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["フェールセーフ機能が発動すると、その場で直ちに電源が切れること","送信電波や電源容量の減少などにより飛行が継続できない場合などは自動帰還モードへ切り替わり離陸地点へ飛行し、バッテリー残量が極端に少ない場合などはその場で自動着陸を試みること","フェールセーフ機能の動作はホバリングに固定されており変更できないこと"],"explanation":"フェールセーフ機能により自動帰還モードへ切り替わり離陸地点へ飛行し、バッテリー残量が極端に少ない場合などはその場で自動着陸を試みる。機体によっては動作をホバリング、その地点での着陸、自動帰還などに設定できるものもある。","id":224,"note":"教則第5章 5.2 p.60","question":"機体のフェールセーフ機能について、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["疲労を感じたら飛行時間を延長して慣れることが推奨されること","飛行時間の管理は補助者が行うもので操縦者には関係ないこと","操縦者は疲労を感じても飛行を継続してしまう傾向にあるため、適切に飛行時間を管理する必要があること"],"explanation":"操縦者は疲労を感じても飛行を継続してしまう傾向にあるため、適切に飛行時間を管理する必要がある。疲労した状態で飛行を延長するのは安全に反する。","id":225,"note":"教則第5章 5.3 p.61","question":"操縦者のパフォーマンスと飛行時間の管理について、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["操縦者が高いストレスを抱えている状態は安全な飛行を妨げる要因となるため、操縦者との適切なコミュニケーションを運航の計画に組み込む等ストレス軽減を図る必要があること","ストレスは安全な飛行に影響しないため対策は不要であること","ストレス軽減は飛行が終わった後にだけ考えればよいこと"],"explanation":"高いストレスを抱えた状態は安全な飛行を妨げる要因となるため、操縦者との適切なコミュニケーションを運航の計画に組み込む等ストレス軽減を図る必要がある。運航の計画には飛行計画の作成から飛行後の対応までの一連の運航全般に係る計画が含まれる。","id":226,"note":"教則第5章 5.3 p.61","question":"操縦者のストレスへの対応として、正しいものはどれか。"},
+{"answer":1,"category":"運航体制","choices":["操縦技量さえ向上させればヒューマンエラーは完全になくなるため、その代替として考案されたものであること","全ての利用可能な人的リソース、ハードウェア及び情報を活用するという概念で、操縦技量の向上だけではヒューマンエラーを完全になくすことはできないことに対処するものであること","機体のハードウェアだけを活用する概念であること"],"explanation":"操縦技量の向上は有効な対策だが、人間の特性や能力の限界の観点からヒューマンエラーを完全になくすことはできない。これに対処するため、全ての利用可能な人的リソース、ハードウェア及び情報を活用するCRMという概念が有効である。","id":227,"note":"教則第5章 5.4 p.62","question":"CRM（Crew Resource Management）について、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["スレットとはエラーの結果として生じる機体の損傷のことであること","TEMは操縦者一人でスレットを把握することを前提とする手法であること","スレットはエラーを誘発する要因であり、TEMは全ての利用可能なリソースを活用し、スレットの発生状況を早期に把握・管理し、万一エラーやUASに至っても事故等に至らないように適切に対処しようとする手法であること"],"explanation":"スレットはエラーを誘発する要因であり、操縦者だけでは発生状況の把握が困難な場合がある。TEMは補助者や関係者との相互確認、機体や送信機の警報、最新情報の入手など全ての利用可能なリソースを活用し、UAS（望ましくない航空機の状態）に至っても事故等に至らないよう対処する手法である。","id":228,"note":"教則第5章 5.4 p.62","question":"TEM（Threat and Error Management）について、正しいものはどれか。"},
+{"answer":0,"category":"運航体制","choices":["状況認識、意思決定、ワークロード管理、チームワーク、コミュニケーションの5つ","スロットル操作、エレベーター操作、エルロン操作、ラダー操作、着陸操作の5つ","気象予測、機体整備、飛行計画作成、保険加入、記録作成の5つ"],"explanation":"TEMを効果的に実践するための能力は、状況認識、意思決定、ワークロード管理、チームワーク、コミュニケーションといった5つのCRMスキル（ノンテクニカルスキル）である。操縦操作そのものや事務手続の組合せではない。","id":229,"note":"教則第5章 5.4 p.62","question":"TEMを効果的に実践するためのCRMスキル（ノンテクニカルスキル）として、正しい組合せはどれか。"},
+{"answer":1,"category":"運航体制","choices":["補助者の数は飛行経路にかかわらず常に1人と決まっていること","無人航空機の飛行経路や範囲に応じ補助者の数や配置、各人の担当範囲や役割、異常運航時の対応方法も決めておく必要があること","異常運航時の対応方法は、異常が発生してから決めればよいこと"],"explanation":"補助者については、飛行経路や範囲に応じ数や配置、各人の担当範囲や役割、異常運航時の対応方法も決めておく必要がある。数を一律に固定したり、異常時の対応を事後に決めたりするのは誤りである。","id":230,"note":"教則第5章 5.4 p.62","question":"補助者の数や配置を決める際の考え方として、正しいものはどれか。"},
+{"answer":2,"category":"運航体制","choices":["飛行後の点検では機体の状態を確認する必要はないこと","異常な発熱があっても次回の飛行前まで確認しなくてよいこと","機体にゴミ等の付着はないか、各機器に異常な発熱はないかなどを確認すること"],"explanation":"飛行後の点検では、機体へのゴミ等の付着、各機器が確実に取り付けられているか、機体に損傷やゆがみはないか、各機器の異常な発熱はないかなどを確認する。飛行後に状態を確認しない考え方は誤りである。","id":231,"note":"教則第5章 5.1 p.54","question":"飛行後の点検の項目として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["飛行マニュアルに記載された手順のことである","被害が発生する頻度と重大性を掛け合わせた数値のことである","事故等につながる可能性のある危険要素をいい、潜在的なものも含む"],"explanation":"ハザードは事故等につながりかねない危険要素そのものを指し、まだ顕在化していない潜在的なものも含まれる。頻度と重大性で計量するのはリスクの側であり、手順書そのものはハザードではない。","id":232,"note":"教則第6章 6.1 p.65","question":"運航リスク管理における「ハザード」の説明として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["機体の価格の大きさだけで決まる","操縦者の飛行時間だけで決まる","予測される頻度（被害の発生確率）と結果の重大性（被害の大きさ）により計量する"],"explanation":"リスクは、事象が起こる頻度と、起きた場合の被害の大きさの両面から計量する。価格や飛行時間だけではリスクを表せない。","id":233,"note":"教則第6章 6.1 p.65","question":"「リスク」の計量の考え方として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["事象の発生確率を低減することだけを検討すればよい","事象発生による被害を軽減することだけを検討すればよい","発生確率の低減と、発生時の被害の軽減の両方を検討する"],"explanation":"リスク低減は、①発生確率を下げる対策と、②被害を軽くする対策の両方を検討して行う。どちらか一方だけでは不十分である。","id":234,"note":"教則第6章 6.1 p.65","question":"リスクを許容可能な程度まで低減するための検討として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["信頼性の高い機材の使用は被害軽減策、パラシュートは発生確率低減策である","どちらも被害軽減策である","信頼性の高い機材の使用は発生確率の低減策、パラシュートによる地上被害の低減は被害軽減策である"],"explanation":"教則では、信頼性の高い機材で不具合の可能性を下げることが発生確率の低減、パラシュートで墜落時の地上被害を抑えることが被害の軽減として例示されている。","id":235,"note":"教則第6章 6.1 p.65","question":"機材不具合による墜落リスクへの対策の組合せとして、教則の例に合うものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["安全マージンは飛行高度には関係しない","飛行領域に危険半径を加えた範囲を無人地帯として飛行する。危険半径は高度と同じ数値又は30mのいずれか長い方である","危険半径は一律10mである"],"explanation":"原則として飛行空域に安全マージンを加えて実施し、飛行領域に危険半径（高度と同じ数値か30mの長い方）を加えた範囲に立入管理措置を講じて無人地帯とした後に飛行する。10m固定ではない。","id":236,"note":"教則第6章 6.1 p.63","question":"安全マージンに関する記述として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["傾斜地でも障害物がなければよい","飛行経路を考慮し、周辺及び上方に障害物がない水平な場所を設定する","上方に障害物があっても水平であればよい"],"explanation":"離着陸場所は、飛行経路を考え、周辺と上方の障害物がなく水平な場所を選ぶ。傾斜地や上方障害物のある場所は適さない。","id":237,"note":"教則第6章 6.1 p.63","question":"離着陸場所の設定として、適切なものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["緊急時に一時的に着陸できるスペースを前もって確認・確保しておく","緊急着陸場所は飛行中に探せばよい","離陸できれば緊急時の場所は不要である"],"explanation":"一時的な着陸が可能なスペースは事前に確認・確保しておくことが安全マージンの考え方に含まれる。飛行中に探す前提では対応が遅れる。","id":238,"note":"教則第6章 6.1 p.63","question":"緊急時に備えた事前準備として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["ジオフェンス機能で飛行禁止空域を設定すること","操縦者の注意力だけに頼ること","飛行速度を上げること"],"explanation":"逸脱防止には、ジオフェンス機能による飛行禁止空域の設定や、センサによる障害物の認識・回避が有効とされる。注意力だけや速度向上は逸脱防止策ではない。","id":239,"note":"教則第6章 6.1 p.63","question":"飛行の逸脱防止に有効な手段として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["無人航空機に取り付けたセンサを用いて周囲の障害物を認識・回避する","障害物に近づくと自動で高度を上げるだけの機能である","地上のカメラだけで障害物を回避する機能である"],"explanation":"衝突防止機能は、機体に取り付けたセンサで周囲の障害物を認識し回避するものである。地上カメラのみや高度変更だけを指すものではない。","id":240,"note":"教則第6章 6.1 p.63","question":"衝突防止機能に関する記述として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["操縦と安全管理の役割を分割するため、操縦者に加えて安全管理者（運航管理者）を配置する","安全管理者は飛行中のみ臨時に決める","操縦者が操縦と安全管理を一人で兼ねる体制に固定する"],"explanation":"運航体制では、操縦と安全管理の役割を分ける目的で、操縦者に加え安全管理者（運航管理者）を配置することが望ましいとされる。","id":241,"note":"教則第6章 6.1 p.63","question":"安全を確保するための運航体制として望ましいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["緊急用務空域など一時的な飛行規制の対象になっていないかを確認する","一時的な飛行規制は当日に知れば計画時には不要である","飛行規制は自治体への周知とは無関係に確認しなくてよい"],"explanation":"予定する経路・日時が緊急用務空域の発令など一時的な飛行規制の対象になっていないかは、計画策定時に確認する必要がある。当日任せでは計画の前提が崩れる。","id":242,"note":"教則第6章 6.1 p.64","question":"飛行計画策定時に確認すべき事項として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["高圧電線などの電力施設が近くにないか","近くの飲食店の混雑状況","ドクターヘリなどの航空機の往来がないか"],"explanation":"経路設定では電力施設や航空機の往来、緊急用務空域などを考慮する。飲食店の混雑は教則の考慮事項として挙げられていない。","id":243,"note":"教則第6章 6.1 p.64","question":"飛行経路の設定で考慮すべきものとして、教則に挙げられていないものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["人の立入りや騒音、コンパスエラーの原因となる構造物がないかに留意する","騒音は離着陸場の選定とは無関係である","コンパスエラーは構造物とは無関係である"],"explanation":"離着陸場では、人の立入り、騒音のほか、コンパスエラーの原因となる構造物がないかに留意する。いずれも選定時の確認事項である。","id":244,"note":"教則第6章 6.1 p.64","question":"離着陸場の選定で留意すべきこととして、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["その場でホバリングを続ければよい","離陸地点まで戻る飛行可能距離が確保できない等のリスクがある場合は、事前に緊急着陸地点を確保しておく","緊急着陸地点は着陸できなくなってから決める"],"explanation":"戻る距離が確保できないなどのリスクがある場合は、別途事前に緊急着陸地点を確保しておくべきとされる。事後決定や無計画な滞空は備えにならない。","id":245,"note":"教則第6章 6.1 p.64","question":"着陸予定地点に着陸できない場合への備えとして、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["飛行の目的を優先し、安全対策は余裕がある工程でのみ講じる","飛行計画の全ての工程において安全管理が優先される","安全対策は着陸後だけ講じればよい"],"explanation":"離陸前から着陸後まで、飛行計画の全ての工程で安全管理が優先され、状況に応じた安全対策を講じた計画が求められる。","id":246,"note":"教則第6章 6.1 p.64","question":"飛行計画における安全管理の位置付けとして、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["緊急連絡先は事故が起きてから調べる","連絡先は操縦者だけが知っていれば共有不要である","事前に緊急連絡先を定義しておく"],"explanation":"万一の発生を想定し、緊急連絡先は事前に定義しておく。発生後に調べるのでは初動が遅れ、体制として不十分である。","id":247,"note":"教則第6章 6.1 p.64","question":"事故・インシデントへの事前の備えとして、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["障害物付近では機体の性能に関わらず一律の距離でよい","鳥は障害として考慮しなくてよい","障害となる建物や鳥などの妨害を避けられるよう設定し、障害物付近では機体の性能に応じて安全な距離を保つ"],"explanation":"経路は建物や鳥などの妨害を避けられるよう設定し、やむを得ず障害物付近を飛行する場合は機体性能に応じた安全な距離を保つ。鳥も妨害として考慮する。","id":248,"note":"教則第6章 6.1 p.64","question":"飛行経路の安全な設定として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["障害物との距離差が曖昧になりやすいため、事前に経路付近の障害物との距離を現地で確認し、必要なら補助者を配置する","遠方では距離が正確に分かるため確認は不要である","補助者は距離が曖昧な場合でも配置しない"],"explanation":"目視の限界域付近では障害物との距離差が曖昧になりやすいので、事前の現地確認と、必要に応じた補助者の配置が求められる。","id":249,"note":"教則第6章 6.1 p.65","question":"操縦者の目視が限界域付近となる飛行での注意として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["ハザードは代表的なもの1つを特定すればよい","運航形態に応じ、事故等につながりかねないハザードを可能な限り多く具体的に特定し、リスクを評価する","リスク評価は飛行後に行うものである"],"explanation":"リスク評価では、運航形態に応じてハザードを可能な限り多く具体的に特定し、それによるリスクを評価して許容可能な程度まで低減する。飛行後の評価や1つだけの特定では不十分である。","id":250,"note":"教則第6章 6.1 p.63","question":"リスク評価の進め方として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["近距離であれば、機体や他の物件との距離を目視で確認できなくても飛行してよい","近距離であっても、飛行状況や他の物件との安全な距離を目視で確認できない気象状態では飛行させてはならない","濃霧でもGNSSが使えれば飛行してよい"],"explanation":"目視による常時監視の趣旨から、近距離でも機体の状況や物件との距離を目視確認できない雲中・濃霧等では飛行させてはならない。GNSSの有無で変わるものではない。","id":251,"note":"教則第6章 6.2 p.69","question":"雲中や濃霧等の気象状態での飛行について、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["離陸時点の天気が良ければ、着陸までの変化は確認しなくてよい","一般的な天気予報だけを確認すればよい","雲や視程障害、風向風速、降水等、自らの飛行に影響する気象情報を入手・分析し、離陸から着陸まで支障のある気象状況にならないことを確認してから開始する"],"explanation":"安全な飛行には、自分の飛行に影響する気象情報を適切に入手・分析し、離陸から着陸まで支障がないことを確認してから開始する必要がある。一般予報だけや離陸時点だけでは不十分である。","id":252,"note":"教則第6章 6.2 p.69","question":"飛行開始前の気象確認として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["アメダス、気象レーダー、実況天気図・予報天気図・悪天解析図","SNSの投稿と口コミのみ","船舶の気象通報のみ"],"explanation":"教則ではアメダス、気象レーダー、実況天気図・予報天気図・悪天解析図などが参考情報として挙げられ、インターネットによる入手も有効とされる。","id":253,"note":"教則第6章 6.2 p.70","question":"参考となる気象情報源として、教則に挙げられている組合せはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["等圧線の間隔が広いほど風は強い","等圧線の間隔が狭いほど風は強まる","等圧線からは風の強弱は分からない"],"explanation":"等圧線の間隔から風の強弱を知ることができ、間隔が狭いほど風は強まる。広いほど強いという読み方は逆である。","id":254,"note":"教則第6章 6.2 p.70","question":"天気図の等圧線から読み取れることとして、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["矢の向きは風が吹いて行く先ではなく、風向を表し、矢羽根の数が風力を表す","矢羽根の数は気温を表す","予報では風向を36方位で表す"],"explanation":"天気記号の矢の向きが風向（吹いてくる方向に矢が突き出す）を表し、矢羽根の数が風力を表す。観測では16又は36方位、予報では8方位を用いる。","id":255,"note":"教則第6章 6.2 p.70","question":"天気図の風の表示として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["単位はパスカルで標準大気圧は100hPa","単位はヘクトパスカル（hPa）で標準大気圧（1気圧）は1013hPa","単位はミリバールで標準大気圧は760hPa"],"explanation":"気圧の単位はヘクトパスカル（hPa）で、標準大気圧は1013hPaである。他の組合せは教則の記載と異なる。","id":256,"note":"教則第6章 6.2 p.70","question":"気圧の単位と標準大気圧の組合せとして、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["中心部では上昇気流が発生し天気が悪い","北半球では反時計回りに風が吹き込む","北半球では時計回りに等圧線と約30度の角度で中心から外へ風を吹き出し、中心部では下降気流が発生し一般的に天気はよい"],"explanation":"高気圧は周囲より気圧が高く閉じた等圧線で囲まれたところで、北半球では時計回りに外へ吹き出し、中心部は下降気流で一般的に天気がよい。上昇気流や反時計回りの吹き込みは低気圧の特徴である。","id":257,"note":"教則第6章 6.2 p.70","question":"高気圧に関する記述として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["北半球では反時計回りに中心に向かって周囲から風が吹き込み、中心部では上昇気流が起こり雲が発生して一般的に天気は悪い","中心部では下降気流が発生する","周囲より気圧が高いところをいう"],"explanation":"低気圧は周囲より気圧が低く、北半球では反時計回りに中心へ風が吹き込み、上昇気流で雲が発生し天気が悪くなりやすい。下降気流や気圧が高いのは高気圧の説明である。","id":258,"note":"教則第6章 6.2 p.70-71","question":"低気圧に関する記述として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["東側に高気圧、西側に低気圧の配置で太平洋側に雪をもたらす","西側に高気圧、東側に低気圧という気圧配置で、日本海側に雪をもたらす","シベリア高気圧は冬の天気に関係しない"],"explanation":"冬の典型は西高東低で、西に高気圧、東に低気圧という配置となり、日本海側に雪をもたらす。東西や雪の地域が逆の説明は誤りである。","id":259,"note":"教則第6章 6.2 p.71","question":"冬型の天気（西高東低）に関する記述として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["前線が停滞し、広い範囲に悪い天気をもたらし、1週間くらい雨が降り続き、低い雲高や視程障害をもたらすことがある","年間を通じて最も天気が安定する","前線は春と秋には発生しない"],"explanation":"春と秋はシベリア高気圧と太平洋高気圧の勢力が入れ替わる時期で、気団の境界に前線が停滞し、長雨や低い雲高・視程障害をもたらす。","id":260,"note":"教則第6章 6.2 p.71","question":"春と秋の天気の特徴として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["弱い雨が絶え間なく長時間降る","通過後は風向きが急変して西から北西よりの風に変わり、気温が下がる","通過前後で風向きは変わらない"],"explanation":"寒冷前線では発達した積乱雲により突風や雷を伴い短時間で断続的に強い雨が降り、通過後は風向きが西から北西よりへ急変し気温が下がる。弱い雨が絶え間なく降るのは温暖前線の特徴である。","id":261,"note":"教則第6章 6.2 p.71","question":"寒冷前線に関する記述として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["層状の厚い雲が次第に広がり、気温・湿度が次第に高くなり、弱い雨が絶え間なく降る","突風と雷だけを伴い雨は降らない","通過後は気温が急激に下がる"],"explanation":"温暖前線では層状の厚い雲が広がって気温・湿度が上がり、弱い雨が絶え間なく降る。通過後は北東の風が南寄りに変わる。","id":262,"note":"教則第6章 6.2 p.71","question":"温暖前線に関する記述として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["温暖前線が寒冷前線に追いついた前線である","寒冷前線が温暖前線に追いついた前線で、閉塞が進むと次第に低気圧の勢力が弱くなる","二つの高気圧の境界をいう"],"explanation":"閉塞前線は寒冷前線が温暖前線に追いついた前線で、閉塞が進むと低気圧の勢力は弱くなる。追いつく関係が逆の説明は誤りである。","id":263,"note":"教則第6章 6.2 p.71","question":"閉塞前線に関する記述として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["数時間で消滅し雨は降らない","寒冷前線の一種で必ず雷を伴う","気団同士の勢力が変わらないためほぼ同じ位置に留まり、長雨をもたらす。梅雨前線や秋雨前線がこれにあたる"],"explanation":"停滞前線は勢力が釣り合ってほぼ同じ位置に留まる前線で、梅雨前線や秋雨前線のように長雨をもたらす。短時間で消えるものではない。","id":264,"note":"教則第6章 6.2 p.71","question":"停滞前線に関する記述として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["等圧線が閉じた領域のことである","雲が帯状に並んだところをいう","温度や湿度の異なる気団が出会ってできた境界が地表と接するところをいう"],"explanation":"温度や湿度の異なる気団はすぐには混ざらず境界ができ、その境界が地表と接するところが前線である。等圧線の閉じた領域は高気圧・低気圧の説明である。","id":265,"note":"教則第6章 6.2 p.71","question":"前線の定義として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["層雲系の雲では断続的なしゅう雨性の降水、積雲系では連続的な降水の傾向がある","雲の種類と降水の傾向は無関係である","層雲系の雲では連続的な降水、積雲系では断続的でしゅう雨性の降水を伴う傾向がある"],"explanation":"教則では、層雲系は連続的な降水、積雲系は断続的でしゅう雨性の降水を伴う傾向があるとされる。逆の組合せは誤りである。","id":266,"note":"教則第6章 6.2 p.72","question":"雲と降水の傾向として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["空気は気圧の高いほうから低いほうへ向かい、この流れが風である","空気は気圧の低いほうから高いほうへ流れ、その流れが風である","風は気圧とは無関係に発生する"],"explanation":"風は空気の水平方向の流れで、空気は気圧の高いほうから低いほうへ向かう。低から高へという説明は逆である。","id":267,"note":"教則第6章 6.2 p.72","question":"風の成り立ちとして、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["北の風とは南から北へ吹く風をいう","風向は風が吹いて行く方向で表す","北の風とは北から南に向かって吹く風をいい、風向は360度を16等分して表す"],"explanation":"風向は風が吹いてくる方向で表し、北の風は北から南へ吹く風である。360度を16等分し北から時計回りに表す。","id":268,"note":"教則第6章 6.2 p.72","question":"風向の表し方として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["単に風速といえば、観測時の前10分間における平均風速をいう","風速の単位はkm/hで表すのが教則の定義である","最大風速とは瞬間風速の最大値をいう"],"explanation":"風速はm/sで表し、単に風速といえば観測時の前10分間の平均風速をいう。平均風速の最大値が最大風速、瞬間風速の最大値が最大瞬間風速であり、取り違えは誤りである。","id":269,"note":"教則第6章 6.2 p.72","question":"風速に関する記述として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["地表に近づくほど風は強くなる","粗度は風速の変化に影響しない","風は地面の摩擦を受けるため、一般に上空では強く地表に近づくにつれて弱くなり、地表の粗度が大きいほど高さによる変化は大きくなる"],"explanation":"風は地面の摩擦を受けるため上空で強く地表付近で弱くなり、その変化の度合いは地表の粗度（樹木や建物による凸凹）が大きいほど大きくなる。","id":270,"note":"教則第6章 6.2 p.72","question":"高度による風速の変化として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["突風は高気圧の中心でのみ発生する","天気は東から西に変わるため突風の予測はできない","低気圧の接近時には寒冷前線付近の積乱雲により強い雨や雷とともに突風が発生することがあり、西から低気圧が接近するときは発生時間帯を予測できる"],"explanation":"突風は寒冷前線付近の上昇気流で発達した積乱雲により発生することがある。日本付近の天気は西から東へ変わるため、西から低気圧が接近する場合は発生時間帯の予測が可能である。","id":271,"note":"教則第6章 6.2 p.72","question":"突風に関する記述として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["日中は海上に向かって、夜間は陸上に向かって吹く","海陸風は内陸部でのみ見られる","地表付近では日中は陸上に向かって、夜間は海上に向かって吹き、入れ替わり時はほぼ無風となり「朝凪」「夕凪」と呼ばれる"],"explanation":"海陸風は海と陸の気温差で生じる局地風で、日中は陸へ、夜間は海へ吹き、入れ替わり時はほぼ無風の朝凪・夕凪となる。日中・夜間が逆の説明は誤りである。","id":272,"note":"教則第6章 6.2 p.72-73","question":"海陸風に関する記述として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["昼間は山から降りる山風、夜間は谷を這い上がる谷風が吹く","昼間は日射で暖められた空気が谷を這い上がる谷風、夜間は冷えた空気が山から降りる山風が吹く","山岳地帯では夜間に風は吹かない"],"explanation":"山谷風は、昼間は暖められた空気が谷を這い上がる谷風、夜間は冷えた空気が山から降りる山風が吹く。昼夜が逆の説明は誤りである。","id":273,"note":"教則第6章 6.2 p.73","question":"山谷風に関する記述として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["気象庁風力階級表により風力0から風力12までの13階級で表す","風力1から風力10までの10階級で表す","風力は風速の測定値そのものである"],"explanation":"風力は気象庁風力階級表（ビューフォート風力階級）により0から12までの13階級で表す尺度であり、風速そのものではない。","id":274,"note":"教則第6章 6.2 p.73","question":"風力の表し方として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["ビル風は周辺の風より弱く短時間だけ吹く","高層ビル等が近接する場所とその周辺に発生し、周辺の風より風速が速く継続して吹く","ビル風の種類は建物群の配置とは無関係に決まる"],"explanation":"ビル風は高層ビルや大きな建物が近接する場所に発生し、周辺より風速が速く継続して吹く。吹く風の種類は建物群の配置や構成によって異なる。","id":275,"note":"教則第6章 6.2 p.73","question":"ビル風に関する記述として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["地表にぶつかった下降流が水平方向に四方へ広がり、大きさは数百mから10kmにもおよぶ","上昇流が地表から上空へ広がる現象である","規模は常に100m以下である"],"explanation":"ダウンバーストは積乱雲や積雲内の強烈な下降流が地表にぶつかり、ドーナツ状に渦を巻きながら四方へ広がる現象で、数百mから10kmにもおよぶ。上昇流の説明は誤りである。","id":276,"note":"教則第6章 6.2 p.73","question":"ダウンバーストに関する記述として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["ダウンバーストより範囲が広く下降流は弱い","直径4km程度以下の下降流で、範囲は小さいが下降流はダウンバーストより強烈なものがある","発生時間は数時間に及ぶのが普通である"],"explanation":"マイクロバーストは直径4km程度以下の下降流で、範囲は小さいが下降流はより強烈な場合がある。ダウンバースト全般の発生時間は数分から10分程度が多い。","id":277,"note":"教則第6章 6.2 p.73","question":"マイクロバーストに関する記述として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["低温時はバッテリーの持続時間が普段より長くなる","気温は運用可能範囲内では機体に影響しない","特に気温が低い場合はバッテリーの持続時間（飛行可能時間）が普段より短くなる可能性がある"],"explanation":"運用可能な範囲内でも低温・高温の影響を受け、特に低温時はバッテリーの持続時間が短くなる可能性があるため注意が必要である。","id":278,"note":"教則第6章 6.2 p.73","question":"気温とバッテリーに関する注意として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["広い面積の太陽光パネルやアスファルト・コンクリートの地面が多い市街地では、地表面が暖められて発生する上昇気流に注意が必要である","上昇気流は山岳地帯でのみ発生する","運動場のような場所ではつむじ風は発生しない"],"explanation":"地表面が暖められると上昇気流が発生するため、太陽光パネルやアスファルト等の多い市街地は注意が必要で、広い運動場では強い日射によりつむじ風が発生する可能性がある。","id":279,"note":"教則第6章 6.2 p.73","question":"上昇気流に関する注意として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["降雨時でも視程があれば飛行するのが望ましい","降雨時、降雪時、霧の発生時や雷鳴が聞こえる時は、飛行の延期や中止が望ましい","雷鳴が聞こえても雨がなければ飛行してよい"],"explanation":"安全のため気象条件を考慮する場合、降雨・降雪・霧の発生時や雷鳴が聞こえる時は飛行の延期や中止が望ましいとされる。","id":280,"note":"教則第6章 6.2 p.73-74","question":"気象条件による飛行実施の判断として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["回転翼航空機より狭い離着陸エリアでよい","ホバリング（空中停止）ができる","滑走により離着陸するため回転翼航空機より広い離着陸エリアが必要で、飛行中の最小旋回半径も大きくなる"],"explanation":"飛行機は滑走して離着陸するため広いエリアが必要で、最小旋回半径も回転翼航空機より大きい。ホバリングはできない。","id":281,"note":"教則第6章 6.3 p.74","question":"飛行機（固定翼）の運航の特徴として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["離陸・着陸は向かい風を受ける方向から行い、追い風の離着陸は失速のおそれがあるので行わない","追い風の離着陸が最も安全である","横風のほうが向かい風より操縦が容易である"],"explanation":"飛行機の離着陸は向かい風方向から行い、横風でもできるだけ向かい風方向で行うが難易度は上がる。追い風は失速のおそれがあるため行わない。","id":282,"note":"教則第6章 6.3 p.74","question":"飛行機の離着陸と風向の関係として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["ホバリングでその場に停止する","サークルを描くように旋回飛行を行う","エンジンを止めて滑空し続ける"],"explanation":"飛行機はホバリングができないため、上空待機ではサークルを描くように旋回飛行を行う。着陸時は失速しない程度に速度を下げて行う。","id":283,"note":"教則第6章 6.3 p.74","question":"飛行機の上空待機の方法として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["構造上プロペラガードがない機体が一般的なため、プロペラガード付きのマルチローターより広い離着陸エリアが必要である","プロペラガードがないためマルチローターより狭いエリアでよい","離着陸エリアの広さは機体形式と無関係である"],"explanation":"ヘリコプターはプロペラガードがない機体が一般的なため安全上、ガード付きマルチローターより広い離着陸エリアが必要で、操縦者・補助者との必要隔離距離も取扱説明書等で確認し十分確保する。","id":284,"note":"教則第6章 6.3 p.75","question":"回転翼航空機（ヘリコプター）の離着陸エリアに関する記述として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["高度が高いほど地面効果は強くなる","機体高度がおよそメインローター半径以下になると地面効果の影響が顕著になりやすく、推力変化やホバリング時の安定・挙動に注意が必要である","地面効果は離着陸には影響しない"],"explanation":"地面効果は機体高度がメインローター半径程度以下で顕著になりやすく、推力の変化やホバリングの安定・挙動に注意が必要である。","id":285,"note":"教則第6章 6.3 p.75","question":"ヘリコプターの地面効果に関する記述として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["高速前進時に発生し高度が上がる現象である","垂直上昇時に発生する","垂直降下又は降下を伴う低速前進時に陥ると急激に高度が低下し回復できない危険性があり、前進させながら降下することが予防に有効である"],"explanation":"ボルテックス・リング・ステートは垂直降下や降下を伴う低速前進時に起こり、急激な高度低下で回復できない危険がある。前進しながらの降下が予防に有効である。","id":286,"note":"教則第6章 6.3 p.75","question":"ボルテックス・リング・ステートに関する記述として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["オートローテーション機構を装備した機体は、動力が停止しても軟着陸が可能だが、入るためには必要な操作や飛行高度範囲・速度範囲がある","動力停止時はどのような高度・速度でも自動的に軟着陸できる","オートローテーションはマルチローター専用の機構である"],"explanation":"オートローテーション装備機は動力停止時にも軟着陸が可能だが、そのためには必要な操作と高度・速度の範囲がある。無条件にできるわけではない。","id":287,"note":"教則第6章 6.3 p.75","question":"ヘリコプターのオートローテーションに関する記述として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["垂直上昇のほうが必要パワーを削減できる","前進させながら上昇させた方が必要パワーを削減できるため、垂直上昇は避けることが望ましい","山間部では吹き下ろし風が上昇を助ける"],"explanation":"前進しながらの上昇は必要パワーを削減できるため垂直上昇は避けることが望ましい。山間部や斜面では吹き下ろし風が強いと上昇できない場合があり注意が必要である。","id":288,"note":"教則第6章 6.3 p.75","question":"ヘリコプターの上昇方法に関する記述として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["小型機より増減速や上昇・降下に要する時間と距離が短い","慣性力が大きいため増減速・上昇・降下に要する時間と距離が長くなり、障害物回避には特に注意が必要である","騒音は小型機より小さいのが一般的である"],"explanation":"大型機は慣性力が大きく、増減速や上昇・降下に時間と距離を要するため障害物回避に特に注意が必要で、緊急着陸地点も広い範囲が要求され、騒音も一般に大きくなる。","id":289,"note":"教則第6章 6.3 p.77","question":"大型機（最大離陸重量25kg以上）の運航の特徴として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["灯火のない機体でも月明かりがあればよい","夜間でも目視外飛行を原則とする","原則として目視外飛行は実施せず、機体の向きを視認できる灯火が装備された機体を使用する"],"explanation":"夜間は姿勢・方向の視認や周囲の安全確認が困難なため、原則として目視外飛行は実施せず、機体の向きを視認できる灯火を装備した機体を使う。事前に第三者の立入りのない安全な場所で訓練し、障害物等には照明が必要である。","id":290,"note":"教則第6章 6.4 p.78","question":"夜間飛行の運航として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["飛行経路の一部だけを見られる位置に配置する","飛行経路全体を把握し、安全が確認できる双眼鏡等を有する補助者の配置が推奨される","補助者は通信機器を持たなくてよい"],"explanation":"目視外飛行では直接肉眼で周囲を確認できないため、飛行経路全体を把握できる双眼鏡等を有する補助者の配置が推奨される。","id":291,"note":"教則第6章 6.4 p.79","question":"補助者を配置する目視外飛行で推奨される補助者の体制として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["機体の位置は地上で把握できなくてよい","カメラは装備しなくてよい","自動操縦システムを装備し、機体に設置したカメラ等により機体の外の様子を監視できること"],"explanation":"目視外飛行では、自動操縦システムとカメラ等による機外の監視に加え、地上で機体の位置や異常の有無を把握でき、フェールセーフが正常に作動する機体を使用する。","id":292,"note":"教則第6章 6.4 p.79","question":"目視外飛行に使用する無人航空機の機能として、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["その場で直ちに電源を切る機能","離陸地点まで自動的に戻る機能、又は電波が復帰するまでの間、空中で位置を継続的に維持する機能","バッテリー残量を増やす機能"],"explanation":"電波断絶時のフェールセーフ例は、離陸地点への自動帰還か、電波復帰まで空中で位置を維持する機能である。電源を切ることや残量を増やす機能ではない。","id":293,"note":"教則第6章 6.4 p.79","question":"目視外飛行のフェールセーフ（電波断絶時）の例として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["プロペラを停止する機能","直ちに最高速度で帰還する機能","GNSS復帰まで空中で位置を継続的に維持する機能、安全な自動着陸を可能とする機能、又はGNSS等以外により位置情報を取得できる機能"],"explanation":"GNSS電波に異常が見られる場合のフェールセーフ例は、復帰までの位置維持、安全な自動着陸、又はGNSS以外による位置情報の取得である。","id":294,"note":"教則第6章 6.4 p.79","question":"目視外飛行のフェールセーフ（GNSS異常時）の例として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["電池温度を上げる機能","電池の異常を操縦者に知らせず飛行を続ける機能","発煙・発火を防止する機能並びに離陸地点まで自動的に戻る機能又は安全な自動着陸を可能とする機能"],"explanation":"電池の電圧・容量・温度等に異常が発生した場合は、発煙・発火を防止する機能と、自動帰還又は安全な自動着陸を可能とする機能がフェールセーフの例とされる。","id":295,"note":"教則第6章 6.4 p.79","question":"目視外飛行のフェールセーフ（電池異常時）の例として、正しいものはどれか。"},
+{"answer":2,"category":"安全・気象","choices":["異常の有無は飛行後に確認すればよい","不時着した場合は位置を把握できなくてよい","無人航空機の位置及び異常の有無を把握できること（不具合発生時に不時着した場合を含む）"],"explanation":"目視外飛行では、地上で機体の位置と異常の有無を把握できることが求められ、不時着した場合も含まれる。飛行後の確認では対応できない。","id":296,"note":"教則第6章 6.4 p.79","question":"目視外飛行で地上において把握すべきこととして、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["航空機からの視認を容易にするため灯火を装備する、又は飛行時に機体を認識しやすい塗色を行う","機体を目立たない色に塗る","灯火や塗色に関する要件はない"],"explanation":"補助者なしの目視外飛行では要件が追加され、航空機からの視認を容易にする灯火の装備や、認識しやすい塗色が例として挙げられる。目立たなくすることは逆である。","id":297,"note":"教則第6章 6.4 p.79","question":"補助者を配置しない目視外飛行で追加される要件の例として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["機体の針路、姿勢、高度、速度及び周辺の気象状況等を把握できること","機体の色だけを把握できればよい","計画経路と実際の位置の差は把握しなくてよい"],"explanation":"補助者なしの場合、地上で針路・姿勢・高度・速度や周辺の気象状況等を把握できること、さらに計画上の飛行経路と飛行中の機体の位置の差を把握できることが要件の例に含まれる。","id":298,"note":"教則第6章 6.4 p.79-80","question":"補助者を配置しない目視外飛行で、地上で把握すべきこととして、正しいものはどれか。"},
+{"answer":1,"category":"安全・気象","choices":["初期故障期間内の新しい機体が望ましい","想定される運用に基づき十分な飛行実績を有する機体を使用し、その実績は機体の初期故障期間を超えていること","飛行実績は問われない"],"explanation":"補助者なし目視外飛行では、想定運用に基づく十分な飛行実績があり、初期故障期間を超えた機体を使用する。実績のない初期段階の機体は要件を満たさない。","id":299,"note":"教則第6章 6.4 p.80","question":"補助者を配置しない目視外飛行で使用する機体として、正しいものはどれか。"},
+{"answer":0,"category":"安全・気象","choices":["気圧の等しい点を結んだ線をいう","気温の等しい点を結んだ線をいう","風速の等しい点を結んだ線をいう"],"explanation":"等圧線は気圧の等しい点を結んだ線である。気温や風速を結んだ線ではない。天気図では等圧線の間隔から風の強弱も読み取る。","id":300,"note":"教則第6章 6.2 p.70","question":"等圧線の定義として、正しいものはどれか。"}
+];
+
+const CATEGORIES = ["規則", "システム", "運航体制", "安全・気象"];
+const MOCK_MINUTES = 30;
+const MOCK_COUNT = 50;
+const PASS_RATIO = 0.8;
+const LS_WRONG = "droneExam.wrongIds";
+const LS_HISTORY = "droneExam.history";
+const LABELS = ["ア", "イ", "ウ"];
+
+/* ---------- storage ---------- */
+function load(key, fallback) {
+  try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; }
+  catch (e) { return fallback; }
+}
+function save(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* ignore */ }
+}
+function getWrongIds() {
+  const valid = new Set(QUESTIONS.map(q => q.id));
+  return load(LS_WRONG, []).filter(id => valid.has(id));
+}
+function updateWrong(id, correct) {
+  const set = new Set(getWrongIds());
+  if (correct) set.delete(id); else set.add(id);
+  save(LS_WRONG, [...set]);
+}
+function addHistory(entry) {
+  const h = load(LS_HISTORY, []);
+  h.unshift(entry);
+  save(LS_HISTORY, h.slice(0, 50));
+}
+
+/* ---------- utils ---------- */
+const $ = id => document.getElementById(id);
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function pct(c, t) { return t ? Math.round((c / t) * 100) : 0; }
+function fmtTime(sec) {
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+function fmtDate(ts) {
+  const d = new Date(ts);
+  return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+}
+const MODE_NAMES = { practice: "分野別演習", mock: "模擬試験", review: "復習モード" };
+
+/* ---------- screens ---------- */
+const SCREENS = ["home", "category", "quiz", "result", "lock"];
+function show(name) {
+  SCREENS.forEach(s => $("screen-" + s).classList.toggle("hidden", s !== name));
+  $("homeBtn").classList.toggle("hidden", name === "home" || name === "lock");
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 解放コード ---------- */
+// 方式: 購入者に渡すコードは16文字の乱数（Crockford Base32、80ビット）。
+// アプリ内に置くのはコードのSHA-256ハッシュ一覧（codes.json）のみで、
+// コードそのものや生成用の秘密は置かない。検証はブラウザ内で
+// 入力コードのSHA-256を計算し、ハッシュ一覧と突き合わせる。
+// 生成は tools/gen-codes.mjs（オフライン専用）。平文の台帳は
+// tools/code-registry.json にだけ置き、公開してはならない。
+// 限界: サーバーが無い静的サイトのため、これは「正規の購入者を
+// 通すための鍵」であって本格的な不正コピー防止にはならない。
+// ページのソースを見れば問題文そのものは読めてしまうし、
+// コードの使い回しも防げない。競合のドローンウカールと同じ
+// 解放コード方式で、価格帯・市場規模に見合った現実的な選択。
+const CODE_PREFIX = "DRN2";
+const CODE_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+let UNLOCK_HASHES = null; // codes.json から読み込む
+
+function isUnlocked() {
+  try { return localStorage.getItem(LS_UNLOCKED) === "1"; } catch (e) { return false; }
+}
+function normalizeCode(raw) {
+  let s = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (s.startsWith(CODE_PREFIX)) s = s.slice(CODE_PREFIX.length);
+  return s;
+}
+async function sha256hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+async function loadUnlockHashes() {
+  if (UNLOCK_HASHES) return UNLOCK_HASHES;
+  const res = await fetch("codes.json");
+  if (!res.ok) throw new Error("codes.json fetch failed: " + res.status);
+  const data = await res.json();
+  UNLOCK_HASHES = new Set(data.hashes || []);
+  return UNLOCK_HASHES;
+}
+async function tryUnlock(raw) {
+  const msg = $("codeMsg");
+  const code = normalizeCode(raw);
+  if (code.length !== 16 || [...code].some(c => !CODE_ALPHABET.includes(c))) {
+    msg.className = "code-msg err";
+    msg.textContent = "コードの形式が正しくありません。DRN2-XXXX-XXXX-XXXX-XXXX の形式で入力してください。";
+    return false;
+  }
+  msg.className = "code-msg";
+  msg.textContent = "確認中…";
+  $("unlockBtn").disabled = true;
+  try {
+    if (!window.crypto || !crypto.subtle) throw new Error("このブラウザではコード確認ができません。");
+    const hashes = await loadUnlockHashes();
+    const hex = await sha256hex(code);
+    if (!hashes.has(hex)) {
+      msg.className = "code-msg err";
+      msg.textContent = "コードが確認できませんでした。入力をご確認ください。解決しない場合はお問い合わせください。";
+      return false;
+    }
+    try { localStorage.setItem(LS_UNLOCKED, "1"); } catch (e) { /* ignore */ }
+    msg.className = "code-msg ok";
+    msg.textContent = "解放しました。";
+    renderHome();
+    show("home");
+    return true;
+  } catch (e) {
+    msg.className = "code-msg err";
+    msg.textContent = "確認に失敗しました。インターネット接続をご確認のうえ、もう一度お試しください。";
+    return false;
+  } finally {
+    $("unlockBtn").disabled = false;
+  }
+}
+function renderLock() {
+  $("lockPrice").innerHTML = PRICE_LABEL + " <small>（税込・買い切り）</small>";
+  const buy = $("buyActions");
+  buy.innerHTML = "";
+  if (CONFIG.STRIPE_PAYMENT_LINK.includes("PLACEHOLDER")) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn"; b.disabled = true;
+    b.textContent = "販売準備中";
+    buy.appendChild(b);
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = "販売開始まで今しばらくお待ちください。";
+    buy.appendChild(note);
+  } else {
+    const a = document.createElement("a");
+    a.className = "btn"; a.href = CONFIG.STRIPE_PAYMENT_LINK; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = PRICE_LABEL + "で購入する";
+    buy.appendChild(a);
+  }
+  $("freeLink").href = CONFIG.FREE_URL;
+}
+
+/* ---------- state ---------- */
+let S = null;        // current session
+let timerId = null;
+
+function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+function goHome() {
+  if (S && !S.finished && S.answers.some(a => a !== null)) {
+    if (!confirm("途中の解答は保存されません。ホームに戻りますか？")) return;
+  }
+  stopTimer();
+  S = null;
+  renderHome();
+  show("home");
+}
+
+/* ---------- home ---------- */
+function renderHome() {
+  const wrong = getWrongIds();
+  $("wrongBadge").textContent = wrong.length + "問";
+  $("modeReview").disabled = wrong.length === 0;
+  $("reviewDesc").textContent = wrong.length === 0
+    ? "間違えた問題はまだありません。演習や模擬試験で間違えた問題がここに溜まります。"
+    : "これまでに間違えた問題だけを解き直します。正解すると復習リストから外れます。";
+
+  const h = load(LS_HISTORY, []);
+  if (!h.length) {
+    $("historyBody").innerHTML = '<p class="muted">まだ履歴はありません。</p>';
+  } else {
+    const rows = h.slice(0, 10).map(e => {
+      const p = pct(e.correct, e.total);
+      let res = "";
+      if (e.mode === "mock") res = e.passed ? '<span class="ok-text">合格</span>' : '<span class="ng-text">不合格</span>';
+      return `<tr><td>${fmtDate(e.date)}</td><td>${esc(MODE_NAMES[e.mode] || e.mode)}${e.category ? "<br><span class='muted'>" + esc(e.category) + "</span>" : ""}</td>
+        <td class="num">${e.correct}/${e.total}</td><td class="num">${p}%</td><td>${res}</td></tr>`;
+    }).join("");
+    const mocks = h.filter(e => e.mode === "mock");
+    const best = mocks.length ? Math.max(...mocks.map(e => pct(e.correct, e.total))) : null;
+    $("historyBody").innerHTML =
+      (best !== null ? `<p class="muted">模擬試験 ${mocks.length}回受験・最高 ${best}%</p>` : "") +
+      `<table class="history"><thead><tr><th>日時</th><th>モード</th><th class="num">正解</th><th class="num">率</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+}
+
+/* ---------- category select ---------- */
+function renderCategories() {
+  const grid = $("catGrid");
+  const count = c => QUESTIONS.filter(q => q.category === c).length;
+  grid.innerHTML =
+    `<button type="button" class="all" data-cat="">全分野<small>${QUESTIONS.length}問</small></button>` +
+    CATEGORIES.map(c => `<button type="button" data-cat="${esc(c)}">${esc(c)}<small>${count(c)}問</small></button>`).join("");
+  grid.querySelectorAll("button").forEach(b => b.addEventListener("click", () => startPractice(b.dataset.cat || null)));
+}
+
+/* ---------- session start ---------- */
+function newSession(mode, questions, extra = {}) {
+  stopTimer();
+  S = Object.assign({
+    mode, questions, idx: 0,
+    answers: new Array(questions.length).fill(null),
+    finished: false, startedAt: Date.now(), category: null
+  }, extra);
+}
+function startPractice(category) {
+  const qs = QUESTIONS.filter(q => !category || q.category === category);
+  newSession("practice", shuffle(qs), { category: category || "全分野" });
+  show("quiz");
+  renderQuiz();
+}
+function startMock() {
+  newSession("mock", shuffle(QUESTIONS).slice(0, MOCK_COUNT), { deadline: Date.now() + MOCK_MINUTES * 60 * 1000 });
+  show("quiz");
+  renderQuiz();
+  tick();
+  timerId = setInterval(tick, 500);
+}
+function startReview() {
+  const ids = new Set(getWrongIds());
+  const qs = QUESTIONS.filter(q => ids.has(q.id));
+  if (!qs.length) { renderHome(); return; }
+  newSession("review", shuffle(qs));
+  show("quiz");
+  renderQuiz();
+}
+
+function tick() {
+  if (!S || S.mode !== "mock" || S.finished) return;
+  const left = Math.max(0, Math.ceil((S.deadline - Date.now()) / 1000));
+  const t = $("timer");
+  t.textContent = "残り " + fmtTime(left);
+  t.classList.toggle("low", left <= 300);
+  if (left <= 0) {
+    stopTimer();
+    alert("時間切れです。採点します。");
+    finish();
+  }
+}
+
+/* ---------- quiz render ---------- */
+function renderQuiz() {
+  const q = S.questions[S.idx];
+  const total = S.questions.length;
+  const answered = S.answers[S.idx];
+  const isMock = S.mode === "mock";
+  const revealed = !isMock && answered !== null;
+
+  $("progressText").textContent = `${S.idx + 1}/${total}`;
+  $("catTag").textContent = q.category;
+  $("timer").classList.toggle("hidden", !isMock);
+  const sl = $("scoreLive");
+  sl.classList.toggle("hidden", isMock);
+  if (!isMock) {
+    const done = S.answers.filter(a => a !== null).length;
+    const ok = S.answers.filter((a, i) => a !== null && a === S.questions[i].answer).length;
+    sl.textContent = `正解 ${ok}/${done}`;
+  }
+  const doneCount = isMock ? S.answers.filter(a => a !== null).length : S.idx + (answered !== null ? 1 : 0);
+  $("progressBar").style.width = (doneCount / total * 100) + "%";
+
+  $("questionText").textContent = q.question;
+
+  const box = $("choices");
+  box.innerHTML = "";
+  q.choices.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "choice";
+    b.innerHTML = `<span class="lbl">${LABELS[i] || i + 1}</span><span>${esc(c)}</span>`;
+    if (isMock) {
+      if (answered === i) b.classList.add("selected");
+      b.addEventListener("click", () => { S.answers[S.idx] = i; renderQuiz(); });
+    } else if (revealed) {
+      b.disabled = true;
+      if (i === q.answer) b.classList.add("correct");
+      else if (i === answered) b.classList.add("wrong");
+    } else {
+      b.addEventListener("click", () => answerPractice(i));
+    }
+    box.appendChild(b);
+  });
+
+  // feedback
+  const fb = $("feedback");
+  if (revealed) {
+    const ok = answered === q.answer;
+    fb.className = "feedback " + (ok ? "ok" : "ng");
+    fb.innerHTML = `<div class="verdict">${ok ? "◯ 正解" : "✕ 不正解"}</div>` +
+      (ok ? "" : `<p><b>正解：${LABELS[q.answer]}</b> ${esc(q.choices[q.answer])}</p>`) +
+      `<div class="exp"><b>解説</b><br>${esc(q.explanation)}</div>`;
+  } else {
+    fb.className = "feedback hidden";
+    fb.innerHTML = "";
+  }
+
+  // actions
+  const act = $("quizActions");
+  act.innerHTML = "";
+  const mk = (label, cls, fn, disabled) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn " + (cls || ""); b.textContent = label;
+    if (disabled) b.disabled = true;
+    b.addEventListener("click", fn);
+    act.appendChild(b);
+    return b;
+  };
+  const last = S.idx === total - 1;
+  if (isMock) {
+    mk("前へ", "secondary", () => { S.idx--; renderQuiz(); }, S.idx === 0);
+    if (!last) mk("次へ", "", () => { S.idx++; renderQuiz(); });
+    mk("提出して採点", last ? "" : "ghost", submitMock);
+    renderPalette();
+  } else {
+    $("palette").classList.add("hidden");
+    if (revealed) {
+      mk(last ? "結果を見る" : "次の問題へ", "", () => {
+        if (last) finish(); else { S.idx++; renderQuiz(); window.scrollTo(0, 0); }
+      });
+    }
+    if (!last || !revealed) mk("ここで終了", "ghost", () => {
+      if (S.answers.every(a => a === null)) { goHome(); return; }
+      finish();
+    });
+  }
+}
+
+function renderPalette() {
+  const p = $("palette");
+  p.classList.remove("hidden");
+  p.innerHTML = "";
+  S.questions.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = i + 1;
+    if (S.answers[i] !== null) b.classList.add("answered");
+    if (i === S.idx) b.classList.add("current");
+    b.addEventListener("click", () => { S.idx = i; renderQuiz(); });
+    p.appendChild(b);
+  });
+}
+
+function answerPractice(i) {
+  if (S.answers[S.idx] !== null) return;
+  S.answers[S.idx] = i;
+  const q = S.questions[S.idx];
+  updateWrong(q.id, i === q.answer);
+  renderQuiz();
+}
+
+function submitMock() {
+  const un = S.answers.filter(a => a === null).length;
+  const msg = un ? `未解答が${un}問あります。提出して採点しますか？` : "提出して採点しますか？";
+  if (!confirm(msg)) return;
+  finish();
+}
+
+/* ---------- finish & results ---------- */
+function finish() {
+  if (!S || S.finished) return;
+  stopTimer();
+  S.finished = true;
+
+  // practice/review: only count answered questions; mock: all questions
+  const items = S.questions.map((q, i) => ({ q, a: S.answers[i] }))
+    .filter(it => S.mode === "mock" || it.a !== null);
+
+  if (S.mode === "mock") items.forEach(it => updateWrong(it.q.id, it.a === it.q.answer));
+
+  const total = items.length;
+  const correct = items.filter(it => it.a === it.q.answer).length;
+  const passed = total > 0 && correct / total >= PASS_RATIO;
+  const elapsed = Math.round((Date.now() - S.startedAt) / 1000);
+
+  addHistory({
+    date: Date.now(), mode: S.mode, category: S.mode === "practice" ? S.category : null,
+    correct, total, passed: S.mode === "mock" ? passed : undefined, seconds: elapsed
+  });
+
+  // hero
+  const p = pct(correct, total);
+  let hero = `<div class="muted">${esc(MODE_NAMES[S.mode])}${S.mode === "practice" ? "（" + esc(S.category) + "）" : ""}</div>
+    <div class="pct">${p}%</div>
+    <div class="sub">${total}問中 <b>${correct}問</b> 正解</div>`;
+  if (S.mode === "mock") {
+    const need = Math.ceil(total * PASS_RATIO);
+    hero += `<div class="verdict-pill ${passed ? "pass" : "fail"}">${passed ? "合格" : "不合格"}</div>
+      <div class="sub">合格ライン 80%（${need}問以上） ・ 所要時間 ${fmtTime(Math.min(elapsed, MOCK_MINUTES * 60))}</div>`;
+    const un = items.filter(it => it.a === null).length;
+    if (un) hero += `<div class="sub">未解答 ${un}問（不正解として採点）</div>`;
+  }
+  $("resultHero").innerHTML = hero;
+
+  // categories
+  $("resultCats").innerHTML = CATEGORIES.map(c => {
+    const its = items.filter(it => it.q.category === c);
+    if (!its.length) return "";
+    const ok = its.filter(it => it.a === it.q.answer).length;
+    const cp = pct(ok, its.length);
+    const color = cp >= 80 ? "var(--ok)" : cp >= 60 ? "var(--warn)" : "var(--ng)";
+    return `<div class="cat-row"><div class="head"><span>${esc(c)}</span><b>${ok}/${its.length}（${cp}%）</b></div>
+      <div class="meter"><div style="width:${cp}%;background:${color}"></div></div></div>`;
+  }).join("") || '<p class="muted">解答した問題がありません。</p>';
+
+  // missed
+  const missed = items.filter(it => it.a !== it.q.answer);
+  $("missedTitle").textContent = `間違えた問題（${missed.length}問）`;
+  $("resultMissed").innerHTML = missed.length ? missed.map(it => {
+    const q = it.q;
+    const your = it.a === null ? "未解答" : `${LABELS[it.a]} ${esc(q.choices[it.a])}`;
+    return `<div class="missed">
+      <div class="muted">${esc(q.category)}</div>
+      <div class="q">${esc(q.question)}</div>
+      <div class="row your">あなたの解答：${your}</div>
+      <div class="row ans">正解：${LABELS[q.answer]} ${esc(q.choices[q.answer])}</div>
+      <div class="exp">${esc(q.explanation)}</div>
+    </div>`;
+  }).join("") : '<p class="ok-text">全問正解です！</p>';
+
+  const mode = S.mode, cat = S.category;
+  $("retryBtn").onclick = () => {
+    if (mode === "mock") startMock();
+    else if (mode === "review") { if (getWrongIds().length) startReview(); else { S = null; renderHome(); show("home"); } }
+    else startPractice(cat === "全分野" ? null : cat);
+  };
+  $("retryBtn").textContent = mode === "review" && getWrongIds().length === 0 ? "ホームへ" : "もう一度";
+
+  show("result");
+}
+
+/* ---------- wiring ---------- */
+$("modePractice").addEventListener("click", () => { renderCategories(); show("category"); });
+$("modeMock").addEventListener("click", () => {
+  if (confirm(`模擬試験を開始します（全${QUESTIONS.length}問から${MOCK_COUNT}問を抽出・制限時間${MOCK_MINUTES}分）。よろしいですか？`)) startMock();
+});
+$("modeReview").addEventListener("click", startReview);
+$("homeBtn").addEventListener("click", goHome);
+document.querySelectorAll("[data-go-home]").forEach(b => b.addEventListener("click", goHome));
+$("resetBtn").addEventListener("click", () => {
+  if (!confirm("学習履歴と復習リストをすべて消去しますか？")) return;
+  localStorage.removeItem(LS_WRONG);
+  localStorage.removeItem(LS_HISTORY);
+  renderHome();
+});
+window.addEventListener("beforeunload", e => {
+  if (S && S.mode === "mock" && !S.finished) { e.preventDefault(); e.returnValue = ""; }
+});
+/* ---------- 起動 ---------- */
+$("unlockBtn").addEventListener("click", () => tryUnlock($("codeInput").value));
+$("codeInput").addEventListener("keydown", e => { if (e.key === "Enter") tryUnlock($("codeInput").value); });
+if (isUnlocked()) {
+  renderHome();
+  show("home");
+} else {
+  renderLock();
+  show("lock");
+  loadUnlockHashes().catch(() => {}); // 先読み（失敗しても入力時に再試行する）
+}
+</script>
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(function(){}); }</script>
+</body>
+</html>
